@@ -10,9 +10,53 @@ const ogImageWiki = `${site}assets/og-necyberwiki-1200x630.jpg`;
 const base = import.meta.env.BASE_URL;
 const heroVideo = `${base}assets/hero-ascii.mp4`;
 const heroPoster = `${base}assets/hero-ascii-poster.jpg`;
+
+const email = 'contact@netenebrae.me';
+const wikiUrl = 'https://wiki.netenebrae.me/';
+const youtubeChannel = 'https://www.youtube.com/@NeTenebrae';
+const youtubeFeaturedId = 'TmrI9On7cVY';
+const youtubeFeaturedTitle = 'Qué DEMONIOS es Arch Linux? | Cómo instalar Arch #02';
+
+const routes = [
+	{ num: '01', name: 'Base y sistemas', href: 'https://wiki.netenebrae.me/cursos/linux-y-sistemas/' },
+	{ num: '02', name: 'Redes y automatización', href: 'https://wiki.netenebrae.me/cursos/redes-y-servicios/' },
+	{ num: '03', name: 'Web y laboratorios', href: 'https://wiki.netenebrae.me/cursos/pentesting-web/' },
+	{ num: '04', name: 'IA y privacidad', href: 'https://wiki.netenebrae.me/cursos/ia-y-seguridad/' },
+];
+
+const courses = [
+	{
+		level: 'PRINCIPIANTE · 22 LECCIONES',
+		name: 'Cómo instalar Arch Linux',
+		href: 'https://wiki.netenebrae.me/cursos/linux-y-sistemas/arch-linux/',
+	},
+	{
+		level: 'PRINCIPIANTE · 19 NIVELES',
+		name: 'Bandit: terminal desde cero',
+		href: 'https://wiki.netenebrae.me/cursos/linux-y-sistemas/bandit/',
+	},
+];
+
+const guides = [
+	{
+		meta: 'GNU/LINUX · 18 MIN',
+		title: 'Qué DEMONIOS es Arch Linux? | Cómo instalar Arch #02',
+		href: 'https://www.youtube.com/watch?v=TmrI9On7cVY',
+	},
+	{
+		meta: 'PENTESTING · 22 MIN',
+		title: 'Enumeración de redes y puertos con Nmap',
+		href: 'https://www.youtube.com/@NeTenebrae/videos',
+	},
+	{
+		meta: 'BUG BOUNTY · 15 MIN',
+		title: 'Metodología inicial de reconocimiento web',
+		href: 'https://www.youtube.com/@NeTenebrae/videos',
+	},
+];
 ---
 <!doctype html>
-<html lang="es" class="dark">
+<html lang="es">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -42,7 +86,7 @@ const heroPoster = `${base}assets/hero-ascii-poster.jpg`;
 		<link rel="apple-touch-icon" href={`${base}assets/favicon.png`} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Anton&family=Geologica:wght@400;600&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet" />
+		<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800;900&family=Commissioner:wght@400;500;600&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet" />
 		<script type="application/ld+json" set:html={JSON.stringify({
 			"@context": "https://schema.org",
 			"@type": "Person",
@@ -62,287 +106,275 @@ const heroPoster = `${base}assets/hero-ascii-poster.jpg`;
 		})} />
 	</head>
 	<body>
-		<div class="page-bg" aria-hidden="true">
-			<div class="arch-grid-bg"></div>
-		</div>
-
 		<div class="page-shell">
-			<main class="card-main">
-				<!-- HERO: ASCII ANIMADO (referencia mockup stitch) -->
-				<section class="hero" id="hero-stage" aria-label="Cabecera ASCII animada de NeTenebrae">
-					<div class="hero__ascii-wrap" aria-hidden="true">
-						<video
-							id="ascii-hero"
-							class="hero__media"
-							autoplay
-							muted
-							loop
-							playsinline
-							preload="metadata"
-							poster={heroPoster}
-							width="1366"
-							height="768"
-						>
+			<div class="site-frame">
+
+				<!-- HERO -->
+				<header class="hero" aria-label="Cabecera NETENEBRAE">
+					<div class="hero__bg" aria-hidden="true">
+						<video class="hero__media" autoplay muted loop playsinline preload="metadata" poster={heroPoster} width="1366" height="768">
 							<source src={heroVideo} type="video/mp4" />
 						</video>
 						<div class="hero__shade"></div>
 					</div>
-
-										<div class="hero__top">
-						<div class="hero__controls">
-							<button id="ascii-toggle" type="button" class="toggle-btn" aria-label="Pausar o reanudar animación ASCII" aria-pressed="true">
-								<svg id="ascii-toggle-icon" class="icon-14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="3" height="16"/><rect x="15" y="4" width="3" height="16"/></svg>
-								<span id="ascii-toggle-label" class="label-sm">LIVE</span>
-							</button>
+					<div class="hero__content">
+						<div class="hero__top">
+							<span class="badge-status" role="status">
+								<span class="badge-status__dot" aria-hidden="true"></span>
+								<span>WIKI ACTIVA · 2026</span>
+							</span>
+							<span class="badge-status badge-status--muted">
+								<span>BUG BOUNTY HUNTER</span>
+							</span>
 						</div>
-						<div class="hero__corner-tag">
-							<span class="label-sm text-primary">BUG BOUNTY HUNTER</span>
-						</div>
-					</div>
 
-					<div class="hero__nameplate">
-						<div class="hero__name-row">
-							<div class="hero__identity">
-								<h1 class="display-name display-name--xl">NETENEBRAE</h1>
-                                <p class="body-lg text-on-surface hero__bio-desktop">Bug bounty hunter a quien le apasiona enseñar. Me encantan los sistemas Linux, la programación y la ciberseguridad. Creé <span class="text-primary" style="font-weight: 600;">La neCyberWiki</span> para compartir guías prácticas de ciberseguridad, redes y Linux de forma 100% gratis, en español y sin necesidad de registros.</p>
-							</div>
-							<div class="hero__identity-right">
-								<span class="label-sm text-primary handle">@NeTenebrae-Sec</span>
-							</div>
+						<div class="hero__brand">
+							<h1 class="display-hero">NETENEBRAE</h1>
+							<p class="hero__bio">
+								Bug bounty hunter a quien le apasiona enseñar. Me encantan los sistemas Linux, la programación y la ciberseguridad. Creé <strong class="text-primary">La neCyberWiki</strong> para compartir guías prácticas de pentesting, redes y GNU/Linux de forma 100% gratis, en español y sin necesidad de registros.
+							</p>
+						</div>
+
+						<div class="hero__bottom">
+							<span class="label-meta">@NETENEBRAE-SEC</span>
 						</div>
 					</div>
-				</section>
+				</header>
 
-				<!-- SOCIAL NAV -->
-								<nav class="social-nav" aria-label="Redes sociales principales">
-					<a class="social-nav__item" href="https://www.youtube.com/@NeTenebrae" target="_blank" rel="noopener noreferrer">
-						<span class="social-nav__left">
-							<svg class="icon-16 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-							<span class="label-sm">YouTube</span>
+				<!-- BARRA SOCIAL -->
+				<nav class="social-bar" aria-label="Redes sociales y contacto">
+					<a class="social-bar__item" href="https://www.youtube.com/@NeTenebrae" rel="me noopener" aria-label="Canal de YouTube de NETENEBRAE">
+						<span class="social-bar__left">
+							<svg class="icon-20 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+							<span class="label-sm">YOUTUBE</span>
 						</span>
-						<svg class="icon-14 text-muted social-nav__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+						<svg class="icon-16 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
 					</a>
-
-					<a class="social-nav__item" href="https://www.tiktok.com/@netenebrae" target="_blank" rel="noopener noreferrer">
-						<span class="social-nav__left">
-							<svg class="icon-16 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-							<span class="label-sm">TikTok</span>
+					<a class="social-bar__item" href="https://www.tiktok.com/@netenebrae" rel="me noopener" aria-label="Perfil de TikTok de NETENEBRAE">
+						<span class="social-bar__left">
+							<svg class="icon-20 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+							<span class="label-sm">TIKTOK</span>
 						</span>
-						<svg class="icon-14 text-muted social-nav__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+						<svg class="icon-16 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
 					</a>
-
-					<a class="social-nav__item" href="https://odysee.com/@NeTenebrae:7" target="_blank" rel="noopener noreferrer">
-						<span class="social-nav__left">
-							<svg class="icon-16 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.965 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12 12 12 0 0 0-3.209-8.167 7.272 7.272 0 0 1-.799 3.218c-.548.957-2.281 2.77-3.264 3.699a.723.723 0 0 0 .056 1.104c.996.74 2.658 2.151 2.788 3.422.176 1.835 1.6 4.02 1.675 4.159a.67.67 0 0 1-.105.327 12.067 12.067 0 0 1-2.03 1.898 2.435 2.435 0 0 1-.807.126c-1.944-.04-1.526-1.866-1.712-2.905s-.78-3.085-2.716-2.788c0 0 .484 4.243-1.489 5.546s-5.843 2.27-6.55-.408 2.46-2.384 2.684-2.384c.223 0 2.233-.632 1.267-2.53-.967-1.898-2.01-3.5-2.01-3.5a11.37 11.37 0 0 0-2.735 1.285 5.42 5.42 0 0 0-1.061.82c-1.065 1.104-2.19 1.713-2.954 1.358a1.368 1.368 0 0 1-.32-.221A11.926 11.926 0 0 1 .1 13.503c.43-.641 2.082-2.038 3.696-2.906 1.304-.702 2.737-.988 3.118-1.355-.671-2.235-1.882-5.703.832-7.33C9.881.634 12.69-.142 13.77 2.958c1.08 3.1.802 3.796 1.267 3.796.465 0 1.608.223 2.09-1.75.356-1.445.574-2.685 1.379-3.087A12 12 0 0 0 12 0a12 12 0 0 0-.035 0zm-.498 2.125c-.353-.019-.78.05-1.303.224 0 0-1.895.52-1.749 2.53.13 1.777 1.08 2.753 3.053 2.01 1.972-.737 2.31-1.264 1.824-2.753-.364-1.117-.765-1.956-1.825-2.011zm.48.726a.249.249 0 0 1 .183.07 1.58 1.58 0 0 1 .232.346.253.253 0 0 1-.197.37.253.253 0 0 1-.233-.131 1.559 1.559 0 0 0-.148-.232.256.256 0 0 1 0-.353.249.249 0 0 1 .163-.07zm3.529.152a.22.22 0 0 1 .192.103.22.22 0 0 1-.07.305.22.22 0 1 1-.122-.408zM12.609 4.27a.253.253 0 0 1 .227.133 1.5 1.5 0 0 1 .102.982.253.253 0 0 1-.246.205h-.049a.253.253 0 0 1-.2-.295 1.013 1.013 0 0 0-.071-.697.253.253 0 0 1 .237-.328zm-8.035.552a.12.12 0 0 1 .029.003.12.12 0 1 1-.147.091.12.12 0 0 1 .118-.094zm15.77 3.419.273.539.593.12-.539.275-.123.592-.272-.539-.592-.123.538-.272zm-17.767.535a.22.22 0 0 1 .193.104.22.22 0 0 1-.07.304.22.22 0 1 1-.123-.408zm16.004 2.79a.258.258 0 0 1 .062.007.258.258 0 1 1-.31.195.258.258 0 0 1 .248-.202zM4.914 16.115a.17.17 0 0 1 .165.14.17.17 0 0 1-.137.197.17.17 0 1 1-.028-.337zm9.769 4.094a.2.2 0 0 1 .036.004.2.2 0 1 1-.233.15.2.2 0 0 1 .197-.154z"/></svg>
-							<span class="label-sm">Odysee</span>
+					<a class="social-bar__item" href="https://odysee.com/@NeTenebrae:7" rel="me noopener" aria-label="Canal de Odysee de NETENEBRAE">
+						<span class="social-bar__left">
+							<svg class="icon-20 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.965 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12 12 12 0 0 0-3.209-8.167 7.272 7.272 0 0 1-.799 3.218c-.548.957-2.281 2.77-3.264 3.699a.723.723 0 0 0 .056 1.104c.996.74 2.658 2.151 2.788 3.422.176 1.835 1.6 4.02 1.675 4.159a.67.67 0 0 1-.105.327 12.067 12.067 0 0 1-2.03 1.898 2.435 2.435 0 0 1-.807.126c-1.944-.04-1.526-1.866-1.712-2.905s-.78-3.085-2.716-2.788c0 0 .484 4.243-1.489 5.546s-5.843 2.27-6.55-.408 2.46-2.384 2.684-2.384c.223 0 2.233-.632 1.267-2.53-.967-1.898-2.01-3.5-2.01-3.5a11.37 11.37 0 0 0-2.735 1.285 5.42 5.42 0 0 0-1.061.82c-1.065 1.104-2.19 1.713-2.954 1.358a1.368 1.368 0 0 1-.32-.221A11.926 11.926 0 0 1 .1 13.503c.43-.641 2.082-2.038 3.696-2.906 1.304-.702 2.737-.988 3.118-1.355-.671-2.235-1.882-5.703.832-7.33C9.881.634 12.69-.142 13.77 2.958c1.08 3.1.802 3.796 1.267 3.796.465 0 1.608.223 2.09-1.75.356-1.445.574-2.685 1.379-3.087A12 12 0 0 0 12 0a12 12 0 0 0-.035 0zm-.498 2.125c-.353-.019-.78.05-1.303.224 0 0-1.895.52-1.749 2.53.13 1.777 1.08 2.753 3.053 2.01 1.972-.737 2.31-1.264 1.824-2.753-.364-1.117-.765-1.956-1.825-2.011zm.48.726a.249.249 0 0 1 .183.07 1.58 1.58 0 0 1 .232.346.253.253 0 0 1-.197.37.253.253 0 0 1-.233-.131 1.559 1.559 0 0 0-.148-.232.256.256 0 0 1 0-.353.249.249 0 0 1 .163-.07zm3.529.152a.22.22 0 0 1 .192.103.22.22 0 0 1-.07.305.22.22 0 1 1-.122-.408zM12.609 4.27a.253.253 0 0 1 .227.133 1.5 1.5 0 0 1 .102.982.253.253 0 0 1-.246.205h-.049a.253.253 0 0 1-.2-.295 1.013 1.013 0 0 0-.071-.697.253.253 0 0 1 .237-.328z"/></svg>
+							<span class="label-sm">ODYSEE</span>
 						</span>
-						<svg class="icon-14 text-muted social-nav__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+						<svg class="icon-16 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
 					</a>
-
-					<a class="social-nav__item" href="https://github.com/NeTenebrae-Sec" target="_blank" rel="noopener noreferrer">
-						<span class="social-nav__left">
-							<svg class="icon-16 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-							<span class="label-sm">GitHub</span>
+					<a class="social-bar__item" href="https://github.com/NeTenebrae-Sec" rel="me noopener" aria-label="Repositorios en GitHub de NETENEBRAE">
+						<span class="social-bar__left">
+							<svg class="icon-20 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+							<span class="label-sm">GITHUB</span>
 						</span>
-						<svg class="icon-14 text-muted social-nav__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+						<svg class="icon-16 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
 					</a>
-
-					<button class="social-nav__item social-nav__item--btn" type="button" id="copy-email" data-u="bmV0ZW5lYnJhZQ==" data-d="ZHVjay5jb20=" aria-label="Copiar correo">
-						<span class="social-nav__left">
-							<svg class="icon-16 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-							<span class="label-sm" id="copy-email-label">Correo</span>
+					<button class="social-bar__item social-bar__item--btn" type="button" id="copy-email" data-email={email} aria-label="Copiar correo de contacto">
+						<span class="social-bar__left">
+							<svg class="icon-20 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+							<span class="label-sm" id="copy-email-label">CORREO</span>
 						</span>
-						<svg class="icon-14 text-muted social-nav__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="1.5"/><path d="M7 15H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v1"/></svg>
+						<svg class="icon-16 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="1.5"/><path d="M7 15H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v1"/></svg>
 					</button>
 				</nav>
 
-				<!-- DESCRIPCIÓN (mobile; en desktop va dentro del hero) -->
-				<section class="section section--surface bio-mobile" aria-label="Descripción">
-					<p class="body-md text-muted">Bug bounty hunter a quien le apasiona enseñar. Me encantan los sistemas Linux, la programación y la ciberseguridad. Creé <span class="text-on-surface" style="font-weight: 600;">La neCyberWiki</span> para compartir guías prácticas de ciberseguridad, redes y Linux de forma 100% gratis, en español y sin necesidad de registros.</p>
-				</section>
-
-				<!-- BENTO: KO-FI + WIKI -->
-				<div class="bento-main">
-				<!-- KO-FI -->
-				<section class="section section--low bento-main__kofi" aria-label="Apoyo en Ko-fi">
-					<article class="kofi-card">
-						<div class="kofi-card__head">
-							<div class="kofi-card__brand">
-								<div class="kofi-card__logo">
-									<img src={`${import.meta.env.BASE_URL}assets/kofi-symbol.svg`} alt="Ko-fi" class="kofi-card__logo-img" width="22" height="18" loading="lazy" decoding="async" />
+				<!-- BLOQUE PRINCIPAL 2 COLUMNAS -->
+				<main class="bento" aria-label="Contenido principal">
+					<!-- COLUMNA IZQUIERDA -->
+					<div class="bento__left">
+						<article class="panel panel--low kofi-card">
+							<header class="kofi-card__head">
+								<div class="kofi-card__brand">
+									<span class="kofi-card__icon" aria-hidden="true">
+										<img src={`${base}assets/kofi-symbol.svg`} alt="" width="20" height="20" loading="lazy" decoding="async" />
+									</span>
+									<div>
+										<p class="label-sm text-muted">KO-FI · APOYO DIRECTO</p>
+										<h2 class="title-card">Invítame un café</h2>
+									</div>
 								</div>
-								<div>
-									<span class="label-sm text-primary">KO-FI · APOYO DIRECTO</span>
-									<h2 class="title-lg">Invítame un café</h2>
-								</div>
-							</div>
-							<span class="label-sm text-muted kofi-card__tag">0% ANUNCIOS</span>
-						</div>
-						<p class="body-md text-muted">Me apasiona enseñar y me encantaría poder dedicarme a esto. Creo que el conocimiento debería ser libre y sin barreras. Tu apoyo en Ko-fi me ayuda a mantener el proyecto vivo y a seguir creando guías y laboratorios gratuitos.</p>
-						<div class="kofi-meta">
-							<div class="kofi-meta__item">
-								<span class="label-sm text-muted">ACCESO</span>
-								<span class="title-md">100% Libre</span>
-							</div>
-							<div class="kofi-meta__item">
-								<span class="label-sm text-muted">OBJETIVO</span>
-								<span class="title-md">Wiki &amp; Labs</span>
-							</div>
-						</div>
-						<a class="btn-primary" href="https://ko-fi.com/netenebrae" target="_blank" rel="noopener noreferrer">
-							<img src={`${import.meta.env.BASE_URL}assets/kofi-symbol.svg`} alt="" class="icon-16" style="object-fit: contain;" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async" />
-							<span class="label-lg">Apoyar en Ko-fi</span>
-						</a>
-					</article>
-				</section>
+								<span class="label-sm text-muted">0% ANUNCIOS</span>
+							</header>
 
-				<!-- NECYBERWIKI -->
-				<section class="section section--surface section--stack" aria-label="neCyberWiki">
-					<div class="section-head">
-						<div>
-							<span class="label-sm text-muted">PROYECTO PRINCIPAL</span>
-							<h2 class="headline-lg">NECYBERWIKI</h2>
+							<p class="body-sm text-muted">Me apasiona enseñar y me encantaría poder dedicarme a esto. Tu apoyo en Ko-fi ayuda a mantener La neCyberWiki viva y a seguir creando guías y laboratorios gratuitos.</p>
+
+							<dl class="kofi-meta">
+								<div class="kofi-meta__item">
+									<dt class="label-sm text-muted">ACCESO</dt>
+									<dd class="title-value">100% Libre</dd>
+								</div>
+								<div class="kofi-meta__item">
+									<dt class="label-sm text-muted">OBJETIVO</dt>
+									<dd class="title-value">Wiki &amp; Labs</dd>
+								</div>
+							</dl>
+
+							<a class="btn-primary btn-primary--full" href="https://ko-fi.com/netenebrae" target="_blank" rel="me noopener">
+								<img src={`${base}assets/kofi-symbol.svg`} alt="" class="icon-16 icon-img" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true" />
+								<span>APOYAR EN KO-FI</span>
+							</a>
+						</article>
+
+						<div class="routes-block">
+							<div class="routes-block__head">
+								<h3 class="label-sm text-muted">CUATRO RUTAS DE LA WIKI</h3>
+								<span class="label-sm text-primary">41 LECCIONES</span>
+							</div>
+							<nav aria-label="Rutas de aprendizaje de neCyberWiki">
+								<ul class="route-list">
+									{routes.map((route) => (
+										<li>
+											<a class="route-list__item" href={route.href} target="_blank" rel="noopener noreferrer">
+												<span class="body-sm">{route.num}. {route.name}</span>
+												<svg class="icon-16 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+											</a>
+										</li>
+									))}
+								</ul>
+							</nav>
 						</div>
-						<span class="pill">8 MÓDULOS</span>
 					</div>
 
-					<div class="wiki-card">
-						<div class="wiki-card__media">
-							<img src={`${import.meta.env.BASE_URL}assets/wiki-preview-1200.webp`} alt="Vista previa de La neCyberWiki, biblioteca de ciberseguridad" class="wiki-card__img" width="1200" height="750" loading="lazy" decoding="async" />
+					<!-- COLUMNA DERECHA -->
+					<section class="bento__right" aria-label="neCyberWiki">
+						<div class="section-head">
+							<div>
+								<p class="label-sm text-muted">BITÁCORA DE CIBERSEGURIDAD</p>
+								<h2 class="headline-section">NECYBERWIKI</h2>
+							</div>
+							<span class="badge-count" role="status">41 LECCIONES</span>
 						</div>
-						<div class="wiki-card__body">
-							<p class="body-md text-muted">Guías paso a paso, cheatsheets y metodología real de pentesting y administración Linux. Sin cuentas, directo al grano.</p>
-							<div class="wiki-tags">
+
+						<div class="wiki-media">
+							<img src={`${base}assets/wiki-preview-1200.webp`} alt="Vista previa de La neCyberWiki, bitácora abierta de ciberseguridad y Linux" class="wiki-media__img" width="1200" height="750" loading="lazy" decoding="async" />
+						</div>
+
+						<div class="wiki-body">
+							<p class="body-md text-muted">Guía abierta en español con cursos paso a paso sobre <strong class="text-strong">Linux, redes y seguridad ofensiva</strong>. Sin cuentas y con tu progreso guardado en el navegador.</p>
+
+							<div class="course-grid">
+								{courses.map((course) => (
+									<a class="course-card" href={course.href} target="_blank" rel="noopener noreferrer">
+										<span class="label-sm text-primary">{course.level}</span>
+										<span class="title-course">{course.name}</span>
+									</a>
+								))}
+							</div>
+
+							<div class="tag-row">
 								<span class="tag">GRATIS</span>
-								<span class="tag">SIN REGISTROS</span>
+								<span class="tag">SIN CUENTAS</span>
+								<span class="tag">8 CATEGORÍAS</span>
 								<span class="tag">ESPAÑOL</span>
 							</div>
-							<div class="wiki-card__actions">
-								<a class="btn-primary btn-primary--grow" href="https://netenebrae-sec.github.io/neCyberWiki/" target="_blank" rel="noopener noreferrer">
-									<span class="label-lg">Explorar Wiki</span>
-									<svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-								</a>
-								<a class="btn-outline" href="https://www.youtube.com/@NeTenebrae" target="_blank" rel="noopener noreferrer">
-									<svg class="icon-16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-									<span class="label-lg mobile-only">YouTube</span>
-									<span class="label-lg desktop-only">Canal de YouTube</span>
-								</a>
+						</div>
+
+						<div class="wiki-actions">
+							<a class="btn-primary btn-primary--grow" href={wikiUrl} target="_blank" rel="me noopener">
+								<span>EXPLORAR WIKI</span>
+								<svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+							</a>
+							<a class="btn-secondary" href="#youtube">
+								<svg class="icon-16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+								<span>YOUTUBE</span>
+							</a>
+						</div>
+					</section>
+				</main>
+
+				<!-- YOUTUBE -->
+				<section class="youtube-section" id="youtube" aria-label="Videos y guías de YouTube">
+					<div class="section-head">
+						<div>
+							<p class="label-sm text-muted">VIDEOS Y GUÍAS</p>
+							<h2 class="headline-section">YOUTUBE</h2>
+						</div>
+						<span class="badge-count">@NeTenebrae</span>
+					</div>
+
+					<div class="yt-facade" id="yt-facade" data-video-id={youtubeFeaturedId} data-title={youtubeFeaturedTitle}>
+						<img src={`https://i.ytimg.com/vi/${youtubeFeaturedId}/hqdefault.jpg`} alt={`Miniatura: ${youtubeFeaturedTitle}`} class="yt-facade__media" width="1280" height="720" loading="lazy" decoding="async" />
+						<div class="yt-facade__overlay">
+							<div class="yt-facade__top">
+								<span class="label-sm yt-facade__note">CARGA DIFERIDA · REPRODUCCIÓN BAJO DEMANDA</span>
+							</div>
+							<div class="yt-facade__center">
+								<button class="btn-primary yt-facade__play" id="yt-play-btn" type="button" aria-label={`Reproducir guía: ${youtubeFeaturedTitle}`}>
+									<svg class="icon-16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+									<span>REPRODUCIR GUÍA</span>
+								</button>
+							</div>
+							<div class="yt-facade__bottom">
+								<p class="yt-facade__caption">{youtubeFeaturedTitle}</p>
 							</div>
 						</div>
 					</div>
-				</section>
-				</div>
 
-				<!-- YOUTUBE -->
-				<section class="section section--low section--stack" aria-label="Canal de YouTube">
-					<div class="section-head">
-						<div>
-							<span class="label-sm text-muted">VIDEOS Y GUÍAS</span>
-							<h2 class="headline-md">YOUTUBE</h2>
-						</div>
-						<span class="pill">@NeTenebrae</span>
-					</div>
-
-					<div class="yt-card">
-						<div class="yt-embed">
-							<iframe
-								src="https://www.youtube-nocookie.com/embed/TmrI9On7cVY"
-								title="Qué DEMONIOS es Arch linux? | Cómo instalar Arch #02"
-								loading="lazy"
-								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-								referrerpolicy="strict-origin-when-cross-origin"
-								allowfullscreen
-							></iframe>
-						</div>
-						<div class="yt-card__body">
-							<p class="body-md text-muted">Tutoriales, laboratorios y contenido práctico de ciberseguridad, Linux y sistemas. Aprende paso a paso, sin humo.</p>
-							<a class="btn-primary" href="https://www.youtube.com/@NeTenebrae" target="_blank" rel="noopener noreferrer">
-								<svg class="icon-16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-								<span class="label-lg">Ir al canal de YouTube</span>
+					<div class="guide-grid">
+						{guides.map((guide) => (
+							<a class="guide-card" href={guide.href} target="_blank" rel="noopener noreferrer">
+								<span class="label-sm text-muted">{guide.meta}</span>
+								<span class="body-sm text-main">{guide.title}</span>
 							</a>
-						</div>
+						))}
 					</div>
+
+					<p class="body-md text-muted">Tutoriales, laboratorios y contenido práctico de ciberseguridad, Linux y sistemas. Aprende paso a paso, sin humo.</p>
+
+					<a class="btn-primary btn-primary--full" href={youtubeChannel} target="_blank" rel="me noopener">
+						<svg class="icon-16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+						<span>IR AL CANAL DE YOUTUBE</span>
+					</a>
 				</section>
 
 				<footer class="footer">
 					<span class="label-sm text-muted">BY NETENEBRAE</span>
-					<span class="label-sm text-muted">neCyberWiki · © 2026</span>
+					<span class="label-sm text-muted">NECYBERWIKI · © 2026</span>
 				</footer>
-			</main>
+			</div>
 		</div>
 
 		<script>
-			const media = document.getElementById('ascii-hero');
-			const btn = document.getElementById('ascii-toggle');
-			const icon = document.getElementById('ascii-toggle-icon');
-			const label = document.getElementById('ascii-toggle-label');
-			const stage = document.getElementById('hero-stage');
-			const canvas = document.getElementById('ascii-fx');
-			const coordsEls = Array.from(document.querySelectorAll('#ascii-coords'));
-
-			const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-			const isVideo = media && media.tagName === 'VIDEO';
-			let running = !prefersReduced;
-
-			function setIcon(paused) {
-				if (!icon) return;
-				icon.innerHTML = paused
-					? '<polygon points="6,4 20,12 6,20" />'
-					: '<rect x="6" y="4" width="3" height="16"/><rect x="15" y="4" width="3" height="16"/>';
-			}
-			function playMedia() {
-				if (!media) return;
-				if (isVideo) {
-					const p = media.play();
-					if (p && typeof p.catch === 'function') p.catch(() => {});
-				}
-				running = true;
-				setIcon(false);
-				if (btn) btn.setAttribute('aria-pressed', 'true');
-				if (label) label.textContent = 'LIVE';
-			}
-			function pauseMedia() {
-				if (!media) return;
-				if (isVideo) media.pause();
-				running = false;
-				setIcon(true);
-				if (btn) btn.setAttribute('aria-pressed', 'false');
-				if (label) label.textContent = 'PAUSED';
-			}
-
-			if (prefersReduced) {
-				pauseMedia();
-			} else {
-				playMedia();
-			}
-
-			if (btn) {
-				btn.addEventListener('click', (e) => {
-					e.stopPropagation();
-					running ? pauseMedia() : playMedia();
-				});
-			}
-			document.addEventListener('visibilitychange', () => {
-				if (!isVideo) return;
-				if (document.hidden) { if (running) media.pause(); }
-				else if (running) { const p = media.play(); if (p && typeof p.catch === 'function') p.catch(() => {}); }
-			});
-
+			// Copy email
 			const copyBtn = document.getElementById('copy-email');
 			const copyLabel = document.getElementById('copy-email-label');
-			if (copyBtn) {
-				copyBtn.addEventListener('click', async () => {
-					const u = atob(copyBtn.getAttribute('data-u') || '');
-					const d = atob(copyBtn.getAttribute('data-d') || '');
-					const addr = u + String.fromCharCode(64) + d;
-					try {
-						await navigator.clipboard.writeText(addr);
-						if (copyLabel) { copyLabel.textContent = 'Copiado'; setTimeout(() => { copyLabel.textContent = 'Correo'; }, 1500); }
-					} catch {
-						if (copyLabel) { copyLabel.textContent = 'Error'; setTimeout(() => { copyLabel.textContent = 'Correo'; }, 1500); }
+			copyBtn?.addEventListener('click', async () => {
+				const email = copyBtn.getAttribute('data-email') || '';
+				try {
+					await navigator.clipboard.writeText(email);
+					if (copyLabel) {
+						copyLabel.textContent = 'COPIADO';
+						setTimeout(() => { copyLabel.textContent = 'CORREO'; }, 1600);
 					}
-				});
-			}
+				} catch {
+					if (copyLabel) {
+						copyLabel.textContent = 'ERROR';
+						setTimeout(() => { copyLabel.textContent = 'CORREO'; }, 1600);
+					}
+				}
+			});
+
+			// YouTube lite facade
+			const facade = document.getElementById('yt-facade');
+			const playBtn = document.getElementById('yt-play-btn');
+			playBtn?.addEventListener('click', () => {
+				if (!facade) return;
+				const id = facade.getAttribute('data-video-id') || '';
+				const title = facade.getAttribute('data-title') || 'Video de YouTube';
+				const iframe = document.createElement('iframe');
+				iframe.className = 'yt-facade__iframe';
+				iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
+				iframe.title = title;
+				iframe.loading = 'lazy';
+				iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+				iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+				iframe.allowFullscreen = true;
+				facade.innerHTML = '';
+				facade.appendChild(iframe);
+				facade.classList.add('yt-facade--playing');
+			});
 		</script>
 	</body>
 </html>
