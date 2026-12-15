@@ -191,27 +191,27 @@ strong { font-weight: 600; }
 	height: 100%;
 	object-fit: cover;
 	object-position: center 32%;
-	filter: brightness(0.55) contrast(1.15) saturate(0.3) grayscale(0.2);
+	filter: brightness(0.9) contrast(1.15) saturate(0.5) grayscale(0.1);
 }
 .hero__shade {
 	position: absolute;
 	inset: 0;
-	background: linear-gradient(180deg, rgba(10,10,12,0.45) 0%, rgba(10,10,12,0.35) 35%, rgba(10,10,12,0.82) 100%);
+	background: linear-gradient(180deg, rgba(10,10,12,0.28) 0%, rgba(10,10,12,0.18) 40%, rgba(10,10,12,0.68) 100%);
 }
 .hero__content {
 	position: relative;
 	z-index: 1;
 	padding: var(--gutter-lg);
-	min-height: 360px;
+	min-height: 320px;
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-	gap: var(--gutter-xl);
+	gap: var(--gutter-lg);
 }
 @media (min-width: 900px) {
 	.hero__content {
 		padding: var(--gutter-xl) var(--gutter-xl) var(--gutter-lg);
-		min-height: 420px;
+		min-height: 360px;
 	}
 }
 .hero__top {
@@ -504,6 +504,9 @@ strong { font-weight: 600; }
 }
 .route-list__item:hover {
 	background: var(--surface-container);
+}
+.route-list__item--static:hover {
+	background: transparent;
 }
 
 /* Wiki right column */

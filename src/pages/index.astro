@@ -17,12 +17,6 @@ const youtubeChannel = 'https://www.youtube.com/@NeTenebrae';
 const youtubeFeaturedId = 'TmrI9On7cVY';
 const youtubeFeaturedTitle = 'Qué DEMONIOS es Arch Linux? | Cómo instalar Arch #02';
 
-const routes = [
-	{ num: '01', name: 'Base y sistemas', href: 'https://wiki.netenebrae.me/cursos/linux-y-sistemas/' },
-	{ num: '02', name: 'Redes y automatización', href: 'https://wiki.netenebrae.me/cursos/redes-y-servicios/' },
-	{ num: '03', name: 'Web y laboratorios', href: 'https://wiki.netenebrae.me/cursos/pentesting-web/' },
-	{ num: '04', name: 'IA y privacidad', href: 'https://wiki.netenebrae.me/cursos/ia-y-seguridad/' },
-];
 
 const courses = [
 	{
@@ -135,9 +129,6 @@ const guides = [
 									Bug bounty hunter a quien le apasiona enseñar. Me encantan los sistemas Linux, la programación y la ciberseguridad. Creé <strong class="text-primary">La neCyberWiki</strong> para compartir guías prácticas de pentesting, redes y GNU/Linux de forma 100% gratis, en español y sin necesidad de registros.
 								</p>
 							</div>
-							<div class="hero__bottom">
-								<span class="label-meta">@NETENEBRAE-SEC</span>
-							</div>
 						</div>
 					</div>
 				</header>
@@ -220,21 +211,23 @@ const guides = [
 
 						<div class="routes-block">
 							<div class="routes-block__head">
-								<h3 class="label-sm text-muted">CUATRO RUTAS DE LA WIKI</h3>
-								<span class="label-sm text-primary">41 LECCIONES</span>
+								<h3 class="label-sm text-muted">ESTADO DE LA WIKI</h3>
+								<span class="label-sm text-primary">EN CONSTRUCCIÓN</span>
 							</div>
-							<nav aria-label="Rutas de aprendizaje de neCyberWiki">
-								<ul class="route-list">
-									{routes.map((route) => (
-										<li>
-											<a class="route-list__item" href={route.href} target="_blank" rel="noopener noreferrer">
-												<span class="body-sm">{route.num}. {route.name}</span>
-												<svg class="icon-16 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-											</a>
-										</li>
-									))}
-								</ul>
-							</nav>
+							<ul class="route-list">
+								<li>
+									<div class="route-list__item route-list__item--static">
+										<span class="body-sm">Arch Linux</span>
+										<span class="label-sm text-muted">EN DESARROLLO</span>
+									</div>
+								</li>
+								<li>
+									<div class="route-list__item route-list__item--static">
+										<span class="body-sm">Bandit</span>
+										<span class="label-sm text-muted">A MEDIAS</span>
+									</div>
+								</li>
+							</ul>
 						</div>
 					</div>
 
