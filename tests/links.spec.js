@@ -6,7 +6,7 @@ test.describe('NeTenebrae links page', () => {
 	});
 
 	test('tiene título correcto', async ({ page }) => {
-		await expect(page).toHaveTitle(/NeTenebrae/);
+		await expect(page).toHaveTitle(/NETENEBRAE/i);
 	});
 
 	test('tiene favicon y apple-touch-icon', async ({ page }) => {

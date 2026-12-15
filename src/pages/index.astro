@@ -1,10 +1,12 @@
 ---
 import '../styles/global.css';
 
-const title = 'NeTenebrae — Bug bounty, Linux y La neCyberWiki';
-const description = 'Bug bounty y sistemas Linux. En La neCyberWiki comparto guías prácticas de ciberseguridad, redes y Linux: gratis, en español y sin registros.';
-const site = 'https://netenebrae-sec.github.io/';
-const ogImage = `${site}assets/banner-1500.jpg`;
+const site = 'https://netenebrae.me/';
+const title = 'NETENEBRAE — Bug Bounty, Ciberseguridad y La neCyberWiki';
+const description =
+	'Bug bounty hunter y creador de La neCyberWiki. Guías prácticas de ciberseguridad, pentesting, redes y GNU/Linux 100% gratis, en español y sin registros.';
+const ogImage = `${site}assets/og-netenebrae-1200x630.jpg`;
+const ogImageWiki = `${site}assets/og-necyberwiki-1200x630.jpg`;
 const base = import.meta.env.BASE_URL;
 const heroVideo = `${base}assets/hero-ascii.mp4`;
 const heroPoster = `${base}assets/hero-ascii-poster.jpg`;
@@ -15,45 +17,47 @@ const heroPoster = `${base}assets/hero-ascii-poster.jpg`;
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="color-scheme" content="dark" />
-		<meta name="theme-color" content="#070708" />
+		<meta name="theme-color" content="#0A0A0C" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<meta name="author" content="NeTenebrae" />
+		<meta name="author" content="NETENEBRAE" />
 		<meta name="robots" content="index, follow" />
 		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content="NeTenebrae" />
+		<meta property="og:site_name" content="NETENEBRAE" />
 		<meta property="og:locale" content="es_ES" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={site} />
 		<meta property="og:image" content={ogImage} />
-		<meta property="og:image:width" content="1500" />
-		<meta property="og:image:height" content="500" />
-		<meta property="og:image:alt" content="NeTenebrae — Bug bounty, Linux y La neCyberWiki" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="NETENEBRAE — Bug Bounty, Ciberseguridad y La neCyberWiki" />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImage} />
 		<link rel="canonical" href={site} />
-		<link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}assets/favicon.svg`} />
-		<link rel="icon" type="image/png" sizes="48x48" href={`${import.meta.env.BASE_URL}assets/favicon.png`} />
-		<link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL}assets/favicon.png`} />
+		<link rel="icon" type="image/svg+xml" href={`${base}assets/favicon.svg`} />
+		<link rel="icon" type="image/png" sizes="48x48" href={`${base}assets/favicon.png`} />
+		<link rel="apple-touch-icon" href={`${base}assets/favicon.png`} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Anton&family=Geologica:wght@400;600&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet" />
 		<script type="application/ld+json" set:html={JSON.stringify({
 			"@context": "https://schema.org",
 			"@type": "Person",
-			"name": "NeTenebrae",
+			"name": "NETENEBRAE",
+			"alternateName": "NeTenebrae",
 			"url": site,
-			"image": "https://netenebrae-sec.github.io/assets/avatar-480.webp",
+			"image": `${site}assets/avatar-480.webp`,
 			"description": description,
+			"jobTitle": "Bug Bounty Hunter",
 			"sameAs": [
 				"https://www.youtube.com/@NeTenebrae",
 				"https://www.tiktok.com/@netenebrae",
 				"https://odysee.com/@NeTenebrae:7",
 				"https://github.com/NeTenebrae-Sec",
-				"https://netenebrae-sec.github.io/neCyberWiki/"
+				"https://wiki.netenebrae.me/"
 			]
 		})} />
 	</head>
