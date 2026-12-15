@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="grad-ambient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="100%" stop-color="#020304"/>
+    </linearGradient>
+    <filter id="blur-ambient" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+  </defs>
+  <rect width="1500" height="500" fill="url(#grad-ambient)"/>
+  <circle cx="1180" cy="180" r="300" fill="#22d9f2" fill-opacity="0.025" filter="url(#blur-ambient)"/>
+  <circle cx="220" cy="340" r="260" fill="#22d9f2" fill-opacity="0.02" filter="url(#blur-ambient)"/>
+  <rect width="1500" height="500" fill="#020304" fill-opacity="0.55"/>
+</svg>
