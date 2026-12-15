@@ -397,20 +397,19 @@ strong { font-weight: 600; }
 }
 .kofi-card__head {
 	display: flex;
-	align-items: flex-start;
+	align-items: center;
 	justify-content: space-between;
 	gap: var(--gutter-sm);
 }
 .kofi-card__brand {
 	display: flex;
-	align-items: flex-start;
+	align-items: center;
 	gap: 10px;
 }
 .kofi-card__icon {
 	color: var(--primary);
 	display: flex;
 	align-items: center;
-	padding-top: 2px;
 }
 .kofi-meta {
 	display: grid;
