@@ -44,7 +44,8 @@ HTML + CSS + JavaScript vanilla, sin build. Todo el contenido vive en
 ### GitHub
 
 - **Repositorios:** `GET /orgs/NeTenebrae-Sec/repos`, ordenados por estrellas y
-  actualización. Se excluyen `.github` y `neCyberWiki` (que ya está destacado).
+  actualización. Se excluyen `.github`, `links` (esta misma página) y
+  `neCyberWiki` (que ya está destacado).
 - **Commits:** `GET /orgs/NeTenebrae-Sec/events`, filtrando `PushEvent`. Si el
   evento no trae el mensaje del commit, se resuelve con
   `GET /repos/{repo}/commits/{sha}`.
@@ -95,8 +96,8 @@ invalidar la caché al desplegar. Súbelo al cambiar esos archivos.
 
 ## Deploy
 
-- Repo: <https://github.com/NeTenebrae-Sec/links>
-- Live: <https://netenebrae-sec.github.io/links/>
+- Repo: <https://github.com/NeTenebrae-Sec/NeTenebrae-Sec.github.io>
+- Live: <https://netenebrae-sec.github.io/>
 
 GitHub Pages sirve la rama `main` desde la raíz del repo. No hay build: se publica
 tal cual.
