@@ -472,11 +472,17 @@ strong { font-weight: 600; }
 	background: var(--surface-high);
 }
 
-/* Routes */
+/* Routes / status */
 .routes-block {
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
+}
+.wiki-status {
+	padding: var(--gutter-lg);
+	display: flex;
+	flex-direction: column;
+	gap: var(--gutter-md);
 }
 .routes-block__head {
 	display: flex;
