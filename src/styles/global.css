@@ -721,8 +721,10 @@ strong { font-weight: 600; }
 	.hero__content { min-height: 320px; padding: 16px; }
 	.hero__brand { padding-top: 24px; }
 	.display-hero { font-size: 40px; letter-spacing: -0.75px; }
-	.bento__left, .bento__right, .youtube-section { padding: 16px; }
-	.kofi-card { padding: 16px; }
+	.bento__right, .youtube-section { padding: 16px; }
+	.kofi-card { margin: 16px 16px 0; padding: 16px; }
+	.wiki-status { margin: 16px 16px 0; padding: 16px; }
+	.projects-block { margin: 16px; }
 	.wiki-actions { flex-direction: column; }
 	.btn-secondary { width: 100%; }
 	.yt-facade__overlay { padding: 12px; }
