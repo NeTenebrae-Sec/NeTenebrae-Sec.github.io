@@ -48,6 +48,33 @@ const guides = [
 		href: 'https://www.youtube.com/@NeTenebrae/videos',
 	},
 ];
+
+const projects = [
+	{
+		name: 'neCyberWiki',
+		desc: 'Notas y guías prácticas de ciberseguridad y ciencias de la computación.',
+		href: 'https://github.com/NeTenebrae-Sec/neCyberWiki',
+		tag: 'WIKI',
+	},
+	{
+		name: 'neBSPWM',
+		desc: 'Mi entorno de trabajo en bspwm. En desarrollo.',
+		href: 'https://github.com/NeTenebrae-Sec/neBSPWM',
+		tag: 'DOTFILES',
+	},
+	{
+		name: 'nenvim',
+		desc: 'Configuración personal de Neovim.',
+		href: 'https://github.com/NeTenebrae-Sec/nenvim',
+		tag: 'NVIM',
+	},
+	{
+		name: 'intel-legacy-buffer-fix',
+		desc: 'Script para corregir fallos de renderizado en GPUs Intel legacy bajo X11.',
+		href: 'https://github.com/NeTenebrae-Sec/intel-legacy-buffer-fix-arch-linux',
+		tag: 'LINUX',
+	},
+];
 ---
 <!doctype html>
 <html lang="es">
@@ -211,6 +238,30 @@ const guides = [
 							</div>
 							<p class="body-sm text-muted">Documentación técnica viva. Nuevas guías, laboratorios y apuntes añadidos continuamente.</p>
 						</div>
+
+						<div class="projects-block">
+							<div class="routes-block__head">
+								<h3 class="label-sm text-muted">OTROS PROYECTOS</h3>
+								<div class="projects-nav">
+									<button class="projects-nav__btn" type="button" id="projects-prev" aria-label="Proyecto anterior">
+										<svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+									</button>
+									<button class="projects-nav__btn" type="button" id="projects-next" aria-label="Proyecto siguiente">
+										<svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+									</button>
+								</div>
+							</div>
+							<div class="projects-track" id="projects-track" tabindex="0" aria-label="Carrusel de proyectos">
+								{projects.map((project) => (
+									<a class="project-card" href={project.href} target="_blank" rel="me noopener">
+										<span class="label-sm text-primary">{project.tag}</span>
+										<span class="project-card__name">{project.name}</span>
+										<span class="body-sm text-muted project-card__desc">{project.desc}</span>
+										<span class="project-card__link label-sm text-muted">VER REPO <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+									</a>
+								))}
+							</div>
+						</div>
 					</div>
 
 					<!-- COLUMNA DERECHA -->
@@ -307,6 +358,18 @@ const guides = [
 					}
 				}
 			});
+
+			// Projects carousel
+			const track = document.getElementById('projects-track');
+			const prev = document.getElementById('projects-prev');
+			const next = document.getElementById('projects-next');
+			const scrollProjects = (dir) => {
+				if (!track) return;
+				const amount = Math.max(220, Math.floor(track.clientWidth * 0.85));
+				track.scrollBy({ left: dir * amount, behavior: 'smooth' });
+			};
+			prev?.addEventListener('click', () => scrollProjects(-1));
+			next?.addEventListener('click', () => scrollProjects(1));
 		</script>
 	</body>
 </html>
