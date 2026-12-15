@@ -351,36 +351,38 @@ strong { font-weight: 600; }
 	grid-template-columns: 1fr;
 	border-bottom: 1px solid var(--outline-variant);
 }
-@media (min-width: 900px) {
-	.bento {
-		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-		align-items: start;
-	}
-}
-.bento__left {
-	padding: var(--gutter-lg);
-	display: flex;
-	flex-direction: column;
-	gap: var(--gutter-lg);
-	border-bottom: 1px solid var(--outline-variant);
-}
-@media (min-width: 900px) {
-	.bento__left {
-		padding: var(--gutter-xl);
-		border-bottom: none;
-		border-right: 1px solid var(--outline-variant);
-	}
-}
+.bento__left { display: contents; }
 .bento__right {
 	padding: var(--gutter-lg);
 	display: flex;
 	flex-direction: column;
 	gap: var(--gutter-lg);
+	order: 3;
+	border-top: 1px solid var(--outline-variant);
+	border-bottom: 1px solid var(--outline-variant);
 }
+.kofi-card { order: 1; margin: var(--gutter-lg) var(--gutter-lg) 0; }
+.wiki-status { order: 2; margin: var(--gutter-lg) var(--gutter-lg) 0; }
+.projects-block { order: 4; margin: var(--gutter-lg); }
+
 @media (min-width: 900px) {
-	.bento__right {
-		padding: var(--gutter-xl);
+	.bento {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		align-items: start;
+		column-gap: 0;
 	}
+	.bento__right {
+		grid-column: 2;
+		grid-row: 1 / span 3;
+		padding: var(--gutter-xl);
+		border-left: 1px solid var(--outline-variant);
+		border-top: none;
+		border-bottom: none;
+		order: initial;
+	}
+	.kofi-card { grid-column: 1; grid-row: 1; margin: var(--gutter-xl) var(--gutter-xl) 0; order: initial; }
+	.wiki-status { grid-column: 1; grid-row: 2; margin: var(--gutter-lg) var(--gutter-xl) 0; order: initial; }
+	.projects-block { grid-column: 1; grid-row: 3; margin: var(--gutter-lg) var(--gutter-xl) var(--gutter-xl); order: initial; }
 }
 
 /* Panel / Ko-fi */
