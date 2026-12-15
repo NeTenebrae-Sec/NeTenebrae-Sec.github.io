@@ -247,9 +247,14 @@ strong { font-weight: 600; }
 .badge-status--muted {
 	color: var(--on-surface-variant);
 }
+.hero__lower {
+	margin-top: auto;
+	display: flex;
+	flex-direction: column;
+	gap: var(--gutter-md);
+}
 .hero__brand {
 	max-width: 760px;
-	padding-top: 40px;
 }
 .display-hero {
 	font-family: var(--font-display);
@@ -604,8 +609,7 @@ strong { font-weight: 600; }
 @media (min-width: 900px) {
 	.youtube-section { padding: var(--gutter-xl); }
 }
-.yt-facade {
-	position: relative;
+.yt-embed {
 	width: 100%;
 	aspect-ratio: 16 / 9;
 	border: 1px solid var(--outline-variant);
@@ -613,73 +617,14 @@ strong { font-weight: 600; }
 	overflow: hidden;
 	background: #000;
 }
-.yt-facade__media {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	filter: saturate(0) brightness(0.72);
-}
-.yt-facade__overlay {
-	position: absolute;
-	inset: 0;
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	padding: var(--gutter-lg);
-	background: rgba(10, 10, 12, 0.35);
-}
-.yt-facade__top { display: flex; justify-content: flex-start; }
-.yt-facade__note {
-	display: inline-flex;
-	padding: 6px 10px;
-	background: rgba(14, 14, 16, 0.9);
-	border: 1px solid var(--outline-variant);
-	border-radius: var(--radius-sm);
-	color: var(--on-surface);
-}
-.yt-facade__center { display: flex; justify-content: center; }
-.yt-facade__bottom { display: flex; }
-.yt-facade__caption {
-	display: inline-flex;
-	padding: 8px 10px;
-	background: rgba(14, 14, 16, 0.9);
-	border: 1px solid var(--outline-variant);
-	border-radius: var(--radius-sm);
-	font-family: var(--font-body);
-	font-size: 13px;
-	line-height: 20px;
-	color: var(--on-surface);
-	max-width: 100%;
-}
-.yt-facade__play { min-width: 220px; }
-.yt-facade__iframe {
+.yt-embed iframe {
 	width: 100%;
 	height: 100%;
 	border: 0;
 	display: block;
 }
-.yt-facade--playing .yt-facade__overlay,
-.yt-facade--playing .yt-facade__media { display: none; }
 
-.guide-grid {
-	display: grid;
-	grid-template-columns: 1fr;
-	gap: var(--gutter-md);
-}
-@media (min-width: 900px) {
-	.guide-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-.guide-card {
-	display: flex;
-	flex-direction: column;
-	gap: 6px;
-	padding: 16px;
-	background: var(--surface-low);
-	border: 1px solid var(--outline-variant);
-	border-radius: var(--radius-sm);
-	transition: background-color var(--transition);
-}
-.guide-card:hover { background: var(--surface-container); }
+
 
 /* Footer */
 .footer {

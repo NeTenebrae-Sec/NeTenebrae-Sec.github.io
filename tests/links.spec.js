@@ -61,11 +61,11 @@ test.describe('NeTenebrae links page', () => {
 		await expect(page.getByText('41 LECCIONES').first()).toBeVisible();
 	});
 
-	test('fachada YouTube no carga iframe hasta el clic', async ({ page }) => {
-		await expect(page.locator('#yt-facade iframe')).toHaveCount(0);
-		await page.locator('#yt-play-btn').click();
-		await expect(page.locator('#yt-facade iframe')).toHaveCount(1);
-		await expect(page.locator('#yt-facade iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/TmrI9On7cVY/);
+	test('sección YouTube muestra embed y enlace al canal', async ({ page }) => {
+		const iframe = page.locator('.yt-embed iframe');
+		await expect(iframe).toBeVisible();
+		await expect(iframe).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/TmrI9On7cVY/);
+		await expect(page.getByRole('link', { name: /IR AL CANAL DE YOUTUBE/i })).toBeVisible();
 	});
 
 	test('captura desktop', async ({ page }) => {

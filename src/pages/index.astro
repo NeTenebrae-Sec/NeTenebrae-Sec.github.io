@@ -128,15 +128,16 @@ const guides = [
 							</span>
 						</div>
 
-						<div class="hero__brand">
-							<h1 class="display-hero">NETENEBRAE</h1>
-							<p class="hero__bio">
-								Bug bounty hunter a quien le apasiona enseñar. Me encantan los sistemas Linux, la programación y la ciberseguridad. Creé <strong class="text-primary">La neCyberWiki</strong> para compartir guías prácticas de pentesting, redes y GNU/Linux de forma 100% gratis, en español y sin necesidad de registros.
-							</p>
-						</div>
-
-						<div class="hero__bottom">
-							<span class="label-meta">@NETENEBRAE-SEC</span>
+						<div class="hero__lower">
+							<div class="hero__brand">
+								<h1 class="display-hero">NETENEBRAE</h1>
+								<p class="hero__bio">
+									Bug bounty hunter a quien le apasiona enseñar. Me encantan los sistemas Linux, la programación y la ciberseguridad. Creé <strong class="text-primary">La neCyberWiki</strong> para compartir guías prácticas de pentesting, redes y GNU/Linux de forma 100% gratis, en español y sin necesidad de registros.
+								</p>
+							</div>
+							<div class="hero__bottom">
+								<span class="label-meta">@NETENEBRAE-SEC</span>
+							</div>
 						</div>
 					</div>
 				</header>
@@ -195,7 +196,7 @@ const guides = [
 										<h2 class="title-card">Invítame un café</h2>
 									</div>
 								</div>
-								<span class="label-sm text-muted">0% ANUNCIOS</span>
+								<span class="label-sm text-muted">APOYO DIRECTO</span>
 							</header>
 
 							<p class="body-sm text-muted">Me apasiona enseñar y me encantaría poder dedicarme a esto. Tu apoyo en Ko-fi ayuda a mantener La neCyberWiki viva y a seguir creando guías y laboratorios gratuitos.</p>
@@ -263,12 +264,7 @@ const guides = [
 								))}
 							</div>
 
-							<div class="tag-row">
-								<span class="tag">GRATIS</span>
-								<span class="tag">SIN CUENTAS</span>
-								<span class="tag">8 CATEGORÍAS</span>
-								<span class="tag">ESPAÑOL</span>
-							</div>
+
 						</div>
 
 						<div class="wiki-actions">
@@ -294,31 +290,15 @@ const guides = [
 						<span class="badge-count">@NeTenebrae</span>
 					</div>
 
-					<div class="yt-facade" id="yt-facade" data-video-id={youtubeFeaturedId} data-title={youtubeFeaturedTitle}>
-						<img src={`https://i.ytimg.com/vi/${youtubeFeaturedId}/hqdefault.jpg`} alt={`Miniatura: ${youtubeFeaturedTitle}`} class="yt-facade__media" width="1280" height="720" loading="lazy" decoding="async" />
-						<div class="yt-facade__overlay">
-							<div class="yt-facade__top">
-								<span class="label-sm yt-facade__note">CARGA DIFERIDA · REPRODUCCIÓN BAJO DEMANDA</span>
-							</div>
-							<div class="yt-facade__center">
-								<button class="btn-primary yt-facade__play" id="yt-play-btn" type="button" aria-label={`Reproducir guía: ${youtubeFeaturedTitle}`}>
-									<svg class="icon-16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-									<span>REPRODUCIR GUÍA</span>
-								</button>
-							</div>
-							<div class="yt-facade__bottom">
-								<p class="yt-facade__caption">{youtubeFeaturedTitle}</p>
-							</div>
-						</div>
-					</div>
-
-					<div class="guide-grid">
-						{guides.map((guide) => (
-							<a class="guide-card" href={guide.href} target="_blank" rel="noopener noreferrer">
-								<span class="label-sm text-muted">{guide.meta}</span>
-								<span class="body-sm text-main">{guide.title}</span>
-							</a>
-						))}
+					<div class="yt-embed">
+						<iframe
+							src={`https://www.youtube-nocookie.com/embed/${youtubeFeaturedId}`}
+							title={youtubeFeaturedTitle}
+							loading="lazy"
+							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+							referrerpolicy="strict-origin-when-cross-origin"
+							allowfullscreen
+						></iframe>
 					</div>
 
 					<p class="body-md text-muted">Tutoriales, laboratorios y contenido práctico de ciberseguridad, Linux y sistemas. Aprende paso a paso, sin humo.</p>
@@ -354,26 +334,6 @@ const guides = [
 						setTimeout(() => { copyLabel.textContent = 'CORREO'; }, 1600);
 					}
 				}
-			});
-
-			// YouTube lite facade
-			const facade = document.getElementById('yt-facade');
-			const playBtn = document.getElementById('yt-play-btn');
-			playBtn?.addEventListener('click', () => {
-				if (!facade) return;
-				const id = facade.getAttribute('data-video-id') || '';
-				const title = facade.getAttribute('data-title') || 'Video de YouTube';
-				const iframe = document.createElement('iframe');
-				iframe.className = 'yt-facade__iframe';
-				iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
-				iframe.title = title;
-				iframe.loading = 'lazy';
-				iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-				iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-				iframe.allowFullscreen = true;
-				facade.innerHTML = '';
-				facade.appendChild(iframe);
-				facade.classList.add('yt-facade--playing');
 			});
 		</script>
 	</body>
