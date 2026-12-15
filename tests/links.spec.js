@@ -21,9 +21,8 @@ test.describe('NeTenebrae links page', () => {
 		await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1);
 	});
 
-	test('hero muestra h1 NETENEBRAE y badge WIKI ACTIVA', async ({ page }) => {
+	test('hero muestra h1 NETENEBRAE y badge de rol', async ({ page }) => {
 		await expect(page.getByRole('heading', { name: 'NETENEBRAE', level: 1 })).toBeVisible();
-		await expect(page.getByText('WIKI ACTIVA · 2026')).toBeVisible();
 		await expect(page.getByText('BUG BOUNTY HUNTER', { exact: true })).toBeVisible();
 	});
 
@@ -54,7 +53,7 @@ test.describe('NeTenebrae links page', () => {
 
 	test('muestra secciones clave y cursos', async ({ page }) => {
 		await expect(page.getByRole('heading', { name: 'NECYBERWIKI' })).toBeVisible();
-		await expect(page.getByRole('heading', { name: 'YOUTUBE', level: 2 })).toBeVisible();
+		await expect(page.getByRole('heading', { name: 'LO ÚLTIMO DE YOUTUBE', level: 2 })).toBeVisible();
 		await expect(page.getByRole('link', { name: /Cómo instalar Arch Linux/i })).toBeVisible();
 		await expect(page.getByRole('link', { name: /Bandit: terminal desde cero/i })).toBeVisible();
 		await expect(page.getByRole('link', { name: /EXPLORAR WIKI/i })).toBeVisible();

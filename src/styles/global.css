@@ -217,7 +217,7 @@ strong { font-weight: 600; }
 .hero__top {
 	display: flex;
 	align-items: flex-start;
-	justify-content: space-between;
+	justify-content: flex-end;
 	gap: var(--gutter-md);
 	flex-wrap: wrap;
 }
