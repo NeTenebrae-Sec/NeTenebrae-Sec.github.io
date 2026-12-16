@@ -734,9 +734,6 @@ strong { font-weight: 600; }
 }
 
 /* Small screens */
-@media (max-width: 720px) {
-	.hero__media { display: none; }
-}
 
 @media (max-width: 520px) {
 	.hero__content { min-height: 320px; padding: 20px; }
