@@ -39,6 +39,7 @@ test.describe('NeTenebrae links page', () => {
 		const yt = page.locator('a[href="https://www.youtube.com/@NeTenebrae"]').first();
 		await expect(yt).toHaveAttribute('rel', /me/);
 		await expect(yt).toHaveAttribute('rel', /noopener/);
+		await expect(yt).toHaveAttribute('target', '_blank');
 		const wiki = page.getByRole('link', { name: /EXPLORAR WIKI/i });
 		await expect(wiki).toHaveAttribute('href', 'https://wiki.netenebrae.me/');
 		await expect(wiki).toHaveAttribute('rel', /noopener/);
@@ -72,6 +73,21 @@ test.describe('NeTenebrae links page', () => {
 		expect(overflow).toBeLessThanOrEqual(0);
 		const cta = await page.locator('.wiki-actions .btn-primary').boundingBox();
 		expect(cta?.height ?? 0).toBeLessThan(80);
+	});
+
+	test('carrusel deshabilita las flechas en los extremos', async ({ page }) => {
+		const state = await page.evaluate(() => {
+			const track = document.getElementById('projects-track');
+			const prev = document.getElementById('projects-prev');
+			const next = document.getElementById('projects-next');
+			return {
+				overflow: track.scrollWidth - track.clientWidth,
+				prevDisabled: prev.disabled,
+				nextDisabled: next.disabled,
+			};
+		});
+		expect(state.prevDisabled).toBe(true);
+		if (state.overflow > 1) expect(state.nextDisabled).toBe(false);
 	});
 
 	test('captura responsive', async ({ page }) => {

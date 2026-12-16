@@ -489,7 +489,11 @@ strong { font-weight: 600; }
 	transition: background-color var(--transition);
 	touch-action: manipulation;
 }
-.projects-nav__btn:hover { background: var(--surface-high); }
+.projects-nav__btn:hover:not(:disabled) { background: var(--surface-high); }
+.projects-nav__btn:disabled {
+	opacity: 0.35;
+	cursor: not-allowed;
+}
 .projects-track {
 	display: grid;
 	grid-auto-flow: column;
