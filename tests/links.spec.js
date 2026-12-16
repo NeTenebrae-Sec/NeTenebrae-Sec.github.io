@@ -61,10 +61,15 @@ test.describe('NeTenebrae links page', () => {
 		await expect(page.getByText('41 LECCIONES').first()).toBeVisible();
 	});
 
-	test('sección YouTube muestra embed y enlace al canal', async ({ page }) => {
+	test('sección YouTube muestra fachada y monta el embed al clic', async ({ page }) => {
+		const facade = page.locator('.yt-embed .yt-facade');
+		await expect(facade).toBeVisible();
+		await expect(facade).toHaveAttribute('aria-label', /Arch Linux/i);
+		await expect(page.locator('.yt-embed iframe')).toHaveCount(0);
+		await facade.click();
 		const iframe = page.locator('.yt-embed iframe');
 		await expect(iframe).toBeVisible();
-		await expect(iframe).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/TmrI9On7cVY/);
+		await expect(iframe).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/TmrI9On7cVY\?autoplay=1/);
 		await expect(page.getByRole('link', { name: /IR AL CANAL DE YOUTUBE/i })).toBeVisible();
 	});
 
@@ -98,6 +103,15 @@ test.describe('NeTenebrae links page', () => {
 			if (video) video.style.visibility = 'hidden';
 			await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 		});
+		// Fuerza la carga de la miniatura lazy de YouTube y vuelve arriba.
+		await page.locator('.yt-facade').scrollIntoViewIfNeeded();
+		await page
+			.waitForFunction(() => {
+				const img = document.querySelector('.yt-facade__thumb');
+				return img && img.complete && img.naturalWidth > 0;
+			}, { timeout: 8000 })
+			.catch(() => {});
+		await page.evaluate(() => window.scrollTo(0, 0));
 		await page.screenshot({ path: `tests/screenshots/${name}-home.png`, fullPage: true });
 	});
 });

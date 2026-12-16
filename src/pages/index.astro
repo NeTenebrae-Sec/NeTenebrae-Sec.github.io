@@ -309,15 +309,21 @@ const projects = [
 						<h2 class="headline-section">LO ÚLTIMO DE YOUTUBE</h2>
 					</div>
 
-					<div class="yt-embed">
-						<iframe
-							src={`https://www.youtube-nocookie.com/embed/${youtubeFeaturedId}`}
-							title={youtubeFeaturedTitle}
-							loading="lazy"
-							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-							referrerpolicy="strict-origin-when-cross-origin"
-							allowfullscreen
-						></iframe>
+					<div class="yt-embed" data-youtube-id={youtubeFeaturedId} data-youtube-title={youtubeFeaturedTitle}>
+						<button class="yt-facade" type="button" aria-label={youtubeFeaturedTitle}>
+							<img
+								class="yt-facade__thumb"
+								src={`https://i.ytimg.com/vi/${youtubeFeaturedId}/maxresdefault.jpg`}
+								alt=""
+								width="1280"
+								height="720"
+								loading="lazy"
+								decoding="async"
+							/>
+							<span class="yt-facade__play" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+							</span>
+						</button>
 					</div>
 
 					<p class="body-md text-muted">Laboratorios en vídeo, resolución de máquinas y práctica visual. El complemento en vídeo de la wiki para ver la ejecución paso a paso.</p>
@@ -351,6 +357,22 @@ const projects = [
 				);
 				observer.observe(heroVideo);
 			}
+
+			// YouTube: monta el iframe solo al hacer clic
+			const ytEmbed = document.querySelector('.yt-embed');
+			const ytFacade = ytEmbed?.querySelector('.yt-facade');
+			ytFacade?.addEventListener('click', () => {
+				const id = ytEmbed?.getAttribute('data-youtube-id');
+				const title = ytEmbed?.getAttribute('data-youtube-title') || '';
+				if (!ytEmbed || !id) return;
+				const iframe = document.createElement('iframe');
+				iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
+				iframe.title = title;
+				iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+				iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+				iframe.allowFullscreen = true;
+				ytEmbed.replaceChildren(iframe);
+			});
 
 			// Copy email
 			const copyBtn = document.getElementById('copy-email');
