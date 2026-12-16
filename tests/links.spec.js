@@ -76,6 +76,12 @@ test.describe('NeTenebrae links page', () => {
 
 	test('captura responsive', async ({ page }) => {
 		const name = test.info().project.name === 'mobile-chrome' ? 'mobile' : 'desktop';
+		// Oculta el vídeo para que la captura use el póster y sea determinista.
+		await page.evaluate(async () => {
+			const video = document.getElementById('hero-video');
+			if (video) video.style.visibility = 'hidden';
+			await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+		});
 		await page.screenshot({ path: `tests/screenshots/${name}-home.png`, fullPage: true });
 	});
 });
