@@ -67,11 +67,15 @@ test.describe('NeTenebrae links page', () => {
 		await expect(page.getByRole('link', { name: /IR AL CANAL DE YOUTUBE/i })).toBeVisible();
 	});
 
-	test('captura desktop', async ({ page }) => {
-		await page.screenshot({ path: 'tests/screenshots/desktop-home.png', fullPage: true });
+	test('no hay overflow horizontal y los CTA mantienen su altura', async ({ page }) => {
+		const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+		expect(overflow).toBeLessThanOrEqual(0);
+		const cta = await page.locator('.wiki-actions .btn-primary').boundingBox();
+		expect(cta?.height ?? 0).toBeLessThan(80);
 	});
 
-	test('captura mobile', async ({ page }) => {
-		await page.screenshot({ path: 'tests/screenshots/mobile-home.png', fullPage: true });
+	test('captura responsive', async ({ page }) => {
+		const name = test.info().project.name === 'mobile-chrome' ? 'mobile' : 'desktop';
+		await page.screenshot({ path: `tests/screenshots/${name}-home.png`, fullPage: true });
 	});
 });

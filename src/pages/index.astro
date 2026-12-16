@@ -155,8 +155,8 @@ const projects = [
 
 				<!-- HERO -->
 				<header class="hero" aria-label="Cabecera NETENEBRAE">
-					<div class="hero__bg" aria-hidden="true">
-						<video class="hero__media" autoplay muted loop playsinline preload="metadata" poster={heroPoster} width="1366" height="768">
+					<div class="hero__bg" style={`background-image: url('${heroPoster}')`} aria-hidden="true">
+						<video class="hero__media" id="hero-video" muted loop playsinline preload="none" poster={heroPoster} width="1366" height="768">
 							<source src={heroVideo} type="video/mp4" />
 						</video>
 						<div class="hero__shade"></div>
@@ -218,83 +218,53 @@ const projects = [
 					</button>
 				</nav>
 
-				<!-- BLOQUE PRINCIPAL 2 COLUMNAS -->
+				<!-- BLOQUE PRINCIPAL -->
 				<main class="bento" aria-label="Contenido principal">
-					<!-- COLUMNA IZQUIERDA -->
-					<div class="bento__left">
-						<article class="panel panel--low kofi-card">
-							<header class="kofi-card__head">
-								<div class="kofi-card__brand">
-									<span class="kofi-card__icon" aria-hidden="true">
-										<img src={`${base}assets/kofi-symbol.svg`} alt="" width="20" height="20" loading="lazy" decoding="async" />
-									</span>
-									<div>
-										<h2 class="title-card">Invítame un café</h2>
-									</div>
+					<article class="panel kofi-card">
+						<header class="kofi-card__head">
+							<div class="kofi-card__brand">
+								<span class="kofi-card__icon" aria-hidden="true">
+									<img src={`${base}assets/kofi-symbol.svg`} alt="" width="20" height="20" loading="lazy" decoding="async" />
+								</span>
+								<div>
+									<h2 class="title-card">Invítame un café</h2>
 								</div>
-								<span class="label-sm text-muted">APOYO DIRECTO</span>
-							</header>
-
-							<p class="body-sm text-muted">Tu apoyo en Ko-fi mantiene la neCyberWiki gratuita, sin publicidad y sin muros de pago. Ayuda a sostener el proyecto y a seguir creando guías y laboratorios abiertos.</p>
-
-							<dl class="kofi-meta">
-								<div class="kofi-meta__item">
-									<dt class="label-sm text-muted">ACCESO</dt>
-									<dd class="title-value">100% Libre</dd>
-								</div>
-								<div class="kofi-meta__item">
-									<dt class="label-sm text-muted">OBJETIVO</dt>
-									<dd class="title-value">Wiki &amp; Labs</dd>
-								</div>
-							</dl>
-
-							<a class="btn-primary btn-primary--full" href="https://ko-fi.com/netenebrae" target="_blank" rel="me noopener">
-								<img src={`${base}assets/kofi-symbol.svg`} alt="" class="icon-16 icon-img" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true" />
-								<span>APOYAR EN KO-FI</span>
-							</a>
-						</article>
-
-						<div class="panel panel--low wiki-status">
-							<div class="routes-block__head">
-								<h3 class="label-sm text-muted">LA WIKI</h3>
-								<span class="label-sm text-primary">EN DESARROLLO</span>
 							</div>
-							<p class="body-sm text-muted">Documentación técnica viva. Nuevas guías, laboratorios y apuntes añadidos continuamente.</p>
+							<span class="label-sm text-muted">APOYO DIRECTO</span>
+						</header>
+
+						<p class="body-sm text-muted">Tu apoyo en Ko-fi mantiene la neCyberWiki gratuita, sin publicidad y sin muros de pago. Ayuda a sostener el proyecto y a seguir creando guías y laboratorios abiertos.</p>
+
+						<dl class="kofi-meta">
+							<div class="kofi-meta__item">
+								<dt class="label-sm text-muted">ACCESO</dt>
+								<dd class="title-value">100% Libre</dd>
+							</div>
+							<div class="kofi-meta__item">
+								<dt class="label-sm text-muted">OBJETIVO</dt>
+								<dd class="title-value">Wiki &amp; Labs</dd>
+							</div>
+						</dl>
+
+						<a class="btn-primary btn-primary--full" href="https://ko-fi.com/netenebrae" target="_blank" rel="me noopener">
+							<img src={`${base}assets/kofi-symbol.svg`} alt="" class="icon-16 icon-img" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true" />
+							<span>APOYAR EN KO-FI</span>
+						</a>
+					</article>
+
+					<div class="panel wiki-status">
+						<div class="block-head">
+							<h3 class="label-sm text-muted">LA WIKI</h3>
+							<span class="label-sm text-primary">EN DESARROLLO</span>
 						</div>
-
-						<div class="projects-block">
-							<div class="routes-block__head">
-								<h3 class="label-sm text-muted">OTROS PROYECTOS</h3>
-								<div class="projects-nav">
-									<button class="projects-nav__btn" type="button" id="projects-prev" aria-label="Proyecto anterior">
-										<svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-									</button>
-									<button class="projects-nav__btn" type="button" id="projects-next" aria-label="Proyecto siguiente">
-										<svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-									</button>
-								</div>
-							</div>
-							<div class="projects-track" id="projects-track" tabindex="0" aria-label="Carrusel de proyectos">
-								{projects.map((project) => (
-									<a class="project-card" href={project.href} target="_blank" rel="me noopener">
-										<span class="label-sm text-primary">{project.tag}</span>
-										<span class="project-card__name">{project.name}</span>
-										<span class="body-sm text-muted project-card__desc">{project.desc}</span>
-										<span class="project-card__link label-sm text-muted">VER REPO <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
-									</a>
-								))}
-							</div>
-						</div>
+						<p class="body-sm text-muted">Documentación técnica viva. Nuevas guías, laboratorios y apuntes añadidos continuamente.</p>
 					</div>
 
-					<!-- COLUMNA DERECHA -->
-					<section class="bento__right" aria-label="neCyberWiki">
+					<section class="wiki-panel" aria-label="neCyberWiki">
 						<div class="section-head">
-							<div>
-								<p class="label-sm text-muted">BITÁCORA DE CIBERSEGURIDAD</p>
-								<h2 class="headline-section">NECYBERWIKI</h2>
-							</div>
+							<p class="label-sm text-muted">BITÁCORA DE CIBERSEGURIDAD</p>
 							<span class="badge-count" role="status">41 LECCIONES</span>
+							<h2 class="headline-section">NECYBERWIKI</h2>
 						</div>
 
 						<div class="wiki-media">
@@ -303,7 +273,7 @@ const projects = [
 
 						<div class="wiki-body">
 							<p class="body-md text-muted">Cursos paso a paso sobre <strong class="text-strong">Linux, redes y seguridad ofensiva</strong>.</p>
-							<p class="body-md text-primary wiki-diff">Sin registro, sin cuentas y con tu progreso guardado en tu navegador.</p>
+							<p class="body-md text-primary">Sin registro, sin cuentas y con tu progreso guardado en tu navegador.</p>
 
 							<div class="course-grid">
 								{courses.map((course) => (
@@ -313,27 +283,47 @@ const projects = [
 									</a>
 								))}
 							</div>
-
-
 						</div>
 
 						<div class="wiki-actions">
-							<a class="btn-primary btn-primary--grow" href={wikiUrl} target="_blank" rel="me noopener">
+							<a class="btn-primary btn-primary--full" href={wikiUrl} target="_blank" rel="me noopener">
 								<span>EXPLORAR WIKI</span>
 								<svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
 							</a>
 						</div>
 					</section>
+
+					<div class="projects-block">
+						<div class="block-head">
+							<h3 class="label-sm text-muted">OTROS PROYECTOS</h3>
+							<div class="projects-nav">
+								<button class="projects-nav__btn" type="button" id="projects-prev" aria-label="Proyecto anterior">
+									<svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+								</button>
+								<button class="projects-nav__btn" type="button" id="projects-next" aria-label="Proyecto siguiente">
+									<svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+								</button>
+							</div>
+						</div>
+						<div class="projects-track" id="projects-track" tabindex="0" aria-label="Carrusel de proyectos">
+							{projects.map((project) => (
+								<a class="project-card" href={project.href} target="_blank" rel="me noopener">
+									<span class="label-sm text-primary">{project.tag}</span>
+									<span class="project-card__name">{project.name}</span>
+									<span class="body-sm text-muted project-card__desc">{project.desc}</span>
+									<span class="project-card__link label-sm text-muted">VER REPO <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+								</a>
+							))}
+						</div>
+					</div>
 				</main>
 
 				<!-- YOUTUBE -->
 				<section class="youtube-section" id="youtube" aria-label="Videos y guías de YouTube">
 					<div class="section-head">
-						<div>
-							<p class="label-sm text-muted">VIDEOS Y GUÍAS</p>
-							<h2 class="headline-section">LO ÚLTIMO DE YOUTUBE</h2>
-						</div>
+						<p class="label-sm text-muted">VIDEOS Y GUÍAS</p>
 						<span class="badge-count">@NeTenebrae</span>
+						<h2 class="headline-section">LO ÚLTIMO DE YOUTUBE</h2>
 					</div>
 
 					<div class="yt-embed">
@@ -363,6 +353,22 @@ const projects = [
 		</div>
 
 		<script>
+			// Hero video: carga diferida y pausa fuera de pantalla
+			const heroVideo = document.getElementById('hero-video');
+			const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			const isSmallViewport = window.matchMedia('(max-width: 720px)').matches;
+			const saveData = navigator.connection?.saveData === true;
+			if (heroVideo && !prefersReducedMotion && !isSmallViewport && !saveData) {
+				const observer = new IntersectionObserver(
+					([entry]) => {
+						if (entry.isIntersecting) heroVideo.play().catch(() => {});
+						else heroVideo.pause();
+					},
+					{ threshold: 0.05 },
+				);
+				observer.observe(heroVideo);
+			}
+
 			// Copy email
 			const copyBtn = document.getElementById('copy-email');
 			const copyLabel = document.getElementById('copy-email-label');
@@ -393,6 +399,16 @@ const projects = [
 			};
 			prev?.addEventListener('click', () => scrollProjects(-1));
 			next?.addEventListener('click', () => scrollProjects(1));
+			track?.addEventListener('keydown', (event) => {
+				if (event.key === 'ArrowLeft') {
+					event.preventDefault();
+					scrollProjects(-1);
+				}
+				if (event.key === 'ArrowRight') {
+					event.preventDefault();
+					scrollProjects(1);
+				}
+			});
 		</script>
 	</body>
 </html>
