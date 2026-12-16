@@ -10,9 +10,9 @@
     "test": "playwright test"
   },
   "dependencies": {
-    "astro": "^5.7.10"
+    "astro": "^7.5.2"
   },
   "devDependencies": {
-    "@playwright/test": "^1.52.0"
+    "@playwright/test": "^1.66.0"
   }
 }
