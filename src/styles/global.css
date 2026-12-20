@@ -332,7 +332,7 @@ strong { font-weight: 600; }
 			'social';
 	}
 	.hero {
-		min-height: 500px;
+		min-height: 560px;
 	}
 	.hero-stage {
 		grid-area: hero;
@@ -342,13 +342,13 @@ strong { font-weight: 600; }
 	}
 }
 @media (min-width: 900px) {
-	.hero { min-height: 438px; }
+	.hero { min-height: 500px; }
 }
 @media (min-width: 1024px) {
-	.hero { min-height: 414px; }
+	.hero { min-height: 470px; }
 }
 @media (min-width: 1120px) {
-	.hero { min-height: 366px; }
+	.hero { min-height: 420px; }
 }
 .hero__brand {
 	max-width: 760px;
