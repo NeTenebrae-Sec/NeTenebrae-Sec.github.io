@@ -332,7 +332,7 @@ strong { font-weight: 600; }
 			'social';
 	}
 	.hero {
-		min-height: 360px;
+		min-height: 500px;
 	}
 	.hero-stage {
 		grid-area: hero;
@@ -341,8 +341,17 @@ strong { font-weight: 600; }
 		border-bottom: none;
 	}
 }
-@media (min-width: 768px) and (max-width: 819px) {
-	.hero-stage { padding-top: calc(var(--gutter-xl) - 6px); }
+@media (min-width: 820px) {
+	.hero { min-height: 476px; }
+}
+@media (min-width: 900px) {
+	.hero { min-height: 438px; }
+}
+@media (min-width: 1024px) {
+	.hero { min-height: 414px; }
+}
+@media (min-width: 1120px) {
+	.hero { min-height: 366px; }
 }
 .hero__brand {
 	max-width: 760px;

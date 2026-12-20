@@ -89,19 +89,23 @@ test.describe('NeTenebrae links page', () => {
 		expect(Math.round(after?.height ?? 0)).toBe(Math.round(before?.height ?? 0));
 	});
 
-	test('el hero mantiene su altura a 768px', async ({ page }) => {
+	test('el hero mantiene su altura en los breakpoints de escritorio', async ({ page }) => {
 		test.skip(test.info().project.name !== 'chromium', 'solo escritorio');
-		await page.setViewportSize({ width: 768, height: 900 });
-		await page.goto('./');
-		const hero = page.locator('.hero');
-		const before = await hero.boundingBox();
-		await page.locator('#about-toggle-btn').click();
-		await expect(page.locator('#hero-content-about')).toBeVisible();
-		await page.waitForTimeout(450);
-		const after = await hero.boundingBox();
-		expect(before).not.toBeNull();
-		expect(after).not.toBeNull();
-		expect(Math.round(after?.height ?? 0)).toBe(Math.round(before?.height ?? 0));
+		for (const width of [768, 820, 900, 1024, 1120, 1280]) {
+			await page.setViewportSize({ width, height: 900 });
+			await page.goto('./');
+			const hero = page.locator('.hero');
+			const before = await hero.boundingBox();
+			await page.locator('#about-toggle-btn').click();
+			await expect(page.locator('#hero-content-about')).toBeVisible();
+			await page.waitForTimeout(450);
+			const after = await hero.boundingBox();
+			expect(before, `sin medidas a ${width}px`).not.toBeNull();
+			expect(after, `sin medidas a ${width}px`).not.toBeNull();
+			expect(Math.round(after?.height ?? 0), `altura del hero a ${width}px`).toBe(
+				Math.round(before?.height ?? 0),
+			);
+		}
 	});
 
 	test('toggle SOBRE MÍ respeta prefers-reduced-motion', async ({ page }) => {
