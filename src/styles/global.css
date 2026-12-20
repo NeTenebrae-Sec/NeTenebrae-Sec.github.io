@@ -341,9 +341,6 @@ strong { font-weight: 600; }
 		border-bottom: none;
 	}
 }
-@media (min-width: 820px) {
-	.hero { min-height: 476px; }
-}
 @media (min-width: 900px) {
 	.hero { min-height: 438px; }
 }
@@ -397,6 +394,9 @@ strong { font-weight: 600; }
 	flex-direction: column;
 	gap: var(--gutter-md);
 	min-width: 0;
+}
+.hero-about__bio strong {
+	color: var(--on-surface);
 }
 .hero-about__facts {
 	display: flex;
