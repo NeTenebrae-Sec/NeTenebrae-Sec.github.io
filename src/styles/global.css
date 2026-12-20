@@ -248,6 +248,17 @@ strong { font-weight: 600; }
 	inset: 0;
 	background: linear-gradient(180deg, rgba(10,10,12,0.28) 0%, rgba(10,10,12,0.18) 40%, rgba(10,10,12,0.68) 100%);
 }
+.hero__shade::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: #0A0A0C;
+	opacity: 0;
+	transition: opacity 200ms ease-out;
+}
+.hero--about .hero__shade::after {
+	opacity: 0.62;
+}
 .hero__top {
 	position: relative;
 	z-index: 2;
@@ -851,5 +862,6 @@ strong { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
 	* { scroll-behavior: auto; }
 	.hero__media { display: none; }
-	.hero-stage { transition: none; }
+	.hero-stage,
+	.hero__shade::after { transition: none; }
 }

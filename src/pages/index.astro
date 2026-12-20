@@ -405,6 +405,7 @@ const projects = [
 			const heroStage = document.getElementById('hero-stage');
 			const heroContentDefault = document.getElementById('hero-content-default');
 			const heroContentAbout = document.getElementById('hero-content-about');
+			const heroBanner = document.querySelector('.hero');
 
 			if (aboutToggle && aboutToggleLabel && aboutToggleIcon && heroStage && heroContentDefault && heroContentAbout) {
 				const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -416,6 +417,7 @@ const projects = [
 					aboutToggle.setAttribute('aria-expanded', String(showAbout));
 					aboutToggleLabel.textContent = showAbout ? 'VOLVER' : 'SOBRE MÍ';
 					aboutToggleIcon.dataset.icon = showAbout ? 'arrow_back' : 'person';
+					heroBanner?.classList.toggle('hero--about', showAbout);
 				};
 
 				aboutToggle.addEventListener('click', () => {

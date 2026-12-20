@@ -58,6 +58,25 @@ test.describe('NeTenebrae links page', () => {
 		await expect(page.locator('#about-toggle-icon')).toHaveAttribute('data-icon', 'person');
 	});
 
+	test('al abrir SOBRE MÍ el hero se oscurece', async ({ page }) => {
+		const hero = page.locator('.hero');
+		const shadeOpacity = () =>
+			page.evaluate(() => Number(getComputedStyle(document.querySelector('.hero__shade'), '::after').opacity));
+
+		await expect(hero).not.toHaveClass(/hero--about/);
+		expect(await shadeOpacity()).toBe(0);
+
+		await page.locator('#about-toggle-btn').click();
+		await expect(hero).toHaveClass(/hero--about/);
+		await expect.poll(shadeOpacity).toBeGreaterThan(0.5);
+
+		// Espera a que se libere el guard de la animación
+		await page.waitForTimeout(500);
+		await page.locator('#about-toggle-btn').click();
+		await expect(hero).not.toHaveClass(/hero--about/);
+		await expect.poll(shadeOpacity).toBe(0);
+	});
+
 	test('el hero mantiene su altura al alternar SOBRE MÍ', async ({ page }) => {
 		const hero = page.locator('.hero');
 		const before = await hero.boundingBox();
@@ -96,6 +115,11 @@ test.describe('NeTenebrae links page', () => {
 		await expect(page.locator('#about-toggle-label')).toHaveText('VOLVER');
 		await expect(page.locator('#about-toggle-icon')).toHaveAttribute('data-icon', 'arrow_back');
 		await expect(page.locator('#hero-stage')).toHaveCSS('opacity', '1');
+		await expect(page.locator('.hero')).toHaveClass(/hero--about/);
+		const shadeOpacity = await page.evaluate(
+			() => getComputedStyle(document.querySelector('.hero__shade'), '::after').opacity,
+		);
+		expect(Number(shadeOpacity)).toBeCloseTo(0.62, 2);
 	});
 
 	test('en móvil #hero-stage queda debajo de la barra social', async ({ page }) => {
