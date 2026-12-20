@@ -139,69 +139,107 @@ const projects = [
 			<div class="site-frame">
 
 				<!-- HERO -->
-				<header class="hero" aria-label="Cabecera NETENEBRAE">
-					<div class="hero__bg" style={`background-image: url('${heroPoster}')`} aria-hidden="true">
-						<video class="hero__media" id="hero-video" muted loop playsinline preload="none" poster={heroPoster} width="1366" height="768">
-							<source src={heroVideo} type="video/mp4" />
-						</video>
-						<div class="hero__shade"></div>
-					</div>
-					<div class="hero__content">
+				<div class="hero-region">
+					<header class="hero" aria-label="Cabecera NETENEBRAE">
+						<div class="hero__bg" style={`background-image: url('${heroPoster}')`} aria-hidden="true">
+							<video class="hero__media" id="hero-video" muted loop playsinline preload="none" poster={heroPoster} width="1366" height="768">
+								<source src={heroVideo} type="video/mp4" />
+							</video>
+							<div class="hero__shade"></div>
+						</div>
 						<div class="hero__top">
-							<span class="badge-status badge-status--muted">
-								<span>BUG BOUNTY HUNTER</span>
+							<button id="about-toggle-btn" class="hero-toggle" type="button" aria-expanded="false" aria-controls="hero-content-about">
+								<span id="about-toggle-icon" class="hero-toggle__icon" aria-hidden="true" data-icon="person">
+									<svg class="icon-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<circle cx="12" cy="8" r="4" />
+										<path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
+									</svg>
+									<svg class="icon-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<path d="M19 12H5" />
+										<path d="m11 18-6-6 6-6" />
+									</svg>
+								</span>
+								<span id="about-toggle-label">SOBRE MÍ</span>
+							</button>
+						</div>
+					</header>
+
+					<!-- BARRA SOCIAL -->
+					<nav class="social-bar" aria-label="Redes sociales y contacto">
+						<a class="social-bar__item" href="https://www.youtube.com/@NeTenebrae" target="_blank" rel="me noopener" aria-label="Canal de YouTube de NETENEBRAE">
+							<span class="social-bar__left">
+								<svg class="icon-20 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+								<span class="label-sm">YOUTUBE</span>
 							</span>
+							<svg class="icon-16 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+						</a>
+						<a class="social-bar__item" href="https://www.tiktok.com/@netenebrae" target="_blank" rel="me noopener" aria-label="Perfil de TikTok de NETENEBRAE">
+							<span class="social-bar__left">
+								<svg class="icon-20 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+								<span class="label-sm">TIKTOK</span>
+							</span>
+							<svg class="icon-16 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+						</a>
+						<a class="social-bar__item" href="https://odysee.com/@NeTenebrae:7" target="_blank" rel="me noopener" aria-label="Canal de Odysee de NETENEBRAE">
+							<span class="social-bar__left">
+								<svg class="icon-20 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.965 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12 12 12 0 0 0-3.209-8.167 7.272 7.272 0 0 1-.799 3.218c-.548.957-2.281 2.77-3.264 3.699a.723.723 0 0 0 .056 1.104c.996.74 2.658 2.151 2.788 3.422.176 1.835 1.6 4.02 1.675 4.159a.67.67 0 0 1-.105.327 12.067 12.067 0 0 1-2.03 1.898 2.435 2.435 0 0 1-.807.126c-1.944-.04-1.526-1.866-1.712-2.905s-.78-3.085-2.716-2.788c0 0 .484 4.243-1.489 5.546s-5.843 2.27-6.55-.408 2.46-2.384 2.684-2.384c.223 0 2.233-.632 1.267-2.53-.967-1.898-2.01-3.5-2.01-3.5a11.37 11.37 0 0 0-2.735 1.285 5.42 5.42 0 0 0-1.061.82c-1.065 1.104-2.19 1.713-2.954 1.358a1.368 1.368 0 0 1-.32-.221A11.926 11.926 0 0 1 .1 13.503c.43-.641 2.082-2.038 3.696-2.906 1.304-.702 2.737-.988 3.118-1.355-.671-2.235-1.882-5.703.832-7.33C9.881.634 12.69-.142 13.77 2.958c1.08 3.1.802 3.796 1.267 3.796.465 0 1.608.223 2.09-1.75.356-1.445.574-2.685 1.379-3.087A12 12 0 0 0 12 0a12 12 0 0 0-.035 0zm-.498 2.125c-.353-.019-.78.05-1.303.224 0 0-1.895.52-1.749 2.53.13 1.777 1.08 2.753 3.053 2.01 1.972-.737 2.31-1.264 1.824-2.753-.364-1.117-.765-1.956-1.825-2.011zm.48.726a.249.249 0 0 1 .183.07 1.58 1.58 0 0 1 .232.346.253.253 0 0 1-.197.37.253.253 0 0 1-.233-.131 1.559 1.559 0 0 0-.148-.232.256.256 0 0 1 0-.353.249.249 0 0 1 .163-.07zm3.529.152a.22.22 0 0 1 .192.103.22.22 0 0 1-.07.305.22.22 0 1 1-.122-.408zM12.609 4.27a.253.253 0 0 1 .227.133 1.5 1.5 0 0 1 .102.982.253.253 0 0 1-.246.205h-.049a.253.253 0 0 1-.2-.295 1.013 1.013 0 0 0-.071-.697.253.253 0 0 1 .237-.328z"/></svg>
+								<span class="label-sm">ODYSEE</span>
+							</span>
+							<svg class="icon-16 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+						</a>
+						<a class="social-bar__item" href="https://github.com/NeTenebrae-Sec" target="_blank" rel="me noopener" aria-label="Repositorios en GitHub de NETENEBRAE">
+							<span class="social-bar__left">
+								<svg class="icon-20 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+								<span class="label-sm">GITHUB</span>
+							</span>
+							<svg class="icon-16 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+						</a>
+						<button class="social-bar__item social-bar__item--btn" type="button" id="copy-email" data-email={email} aria-label="Copiar correo de contacto">
+							<span class="social-bar__left">
+								<svg class="icon-20 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+								<span class="label-sm" id="copy-email-label" aria-live="polite">CORREO</span>
+							</span>
+							<svg class="icon-16 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="1.5"/><path d="M7 15H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v1"/></svg>
+						</button>
+					</nav>
+
+					<!-- HERO STAGE -->
+					<div id="hero-stage" class="hero-stage">
+						<div id="hero-content-default" class="hero__brand">
+							<h1 class="display-hero">NETENEBRAE</h1>
+							<p class="hero__bio">
+								Docente independiente de informática. Creé la neCyberWiki para compartir mis apuntes prácticos de pentesting, redes y GNU/Linux en español: 100% gratis, sin registro y directas al grano.
+							</p>
 						</div>
 
-						<div class="hero__lower">
-							<div class="hero__brand">
-								<h1 class="display-hero">NETENEBRAE</h1>
-								<p class="hero__bio">
-									Docente independiente de informática. Creé la neCyberWiki para compartir mis apuntes prácticos de pentesting, redes y GNU/Linux en español: 100% gratis, sin registro y directas al grano.
-								</p>
+						<div id="hero-content-about" class="hero-about" hidden>
+							<div class="hero-about__head">
+								<p class="label-sm text-muted">QUIÉN SOY · SIN POSTUREO</p>
+								<h2 class="headline-section">DETRÁS DE NETENEBRAE</h2>
+							</div>
+							<div class="hero-about__grid">
+								<div class="hero-about__bio">
+									<p class="body-md text-muted">Llevo toda la vida con un ordenador delante. No tengo estudios profesionales de informática, pero sí la costumbre de preguntarme por qué funcionan las cosas hasta entenderlo. He usado GNU/Linux durante los últimos dos años, tengo bases de programación y ahora estoy formándome en ciberseguridad.</p>
+									<p class="body-md text-muted">No hay una empresa detrás de esto: es completamente independiente. He sido educador y siempre me ha gustado estudiar y enseñar, así que creé la neCyberWiki para compartir lo que sé y lo que voy aprendiendo sin barreras de pago. Sin registro, sin humo y sin postureo.</p>
+								</div>
+								<dl class="hero-about__facts">
+									<div class="hero-about__fact">
+										<dt class="label-sm text-muted">FOCO</dt>
+										<dd class="body-sm">Ciberseguridad en formación</dd>
+									</div>
+									<div class="hero-about__fact">
+										<dt class="label-sm text-muted">ENTORNO</dt>
+										<dd class="body-sm">GNU/Linux · terminal · programación</dd>
+									</div>
+									<div class="hero-about__fact">
+										<dt class="label-sm text-muted">FILOSOFÍA</dt>
+										<dd class="body-sm">Entender el porqué y compartirlo sin barreras</dd>
+									</div>
+								</dl>
 							</div>
 						</div>
 					</div>
-				</header>
-
-				<!-- BARRA SOCIAL -->
-				<nav class="social-bar" aria-label="Redes sociales y contacto">
-					<a class="social-bar__item" href="https://www.youtube.com/@NeTenebrae" target="_blank" rel="me noopener" aria-label="Canal de YouTube de NETENEBRAE">
-						<span class="social-bar__left">
-							<svg class="icon-20 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-							<span class="label-sm">YOUTUBE</span>
-						</span>
-						<svg class="icon-16 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-					</a>
-					<a class="social-bar__item" href="https://www.tiktok.com/@netenebrae" target="_blank" rel="me noopener" aria-label="Perfil de TikTok de NETENEBRAE">
-						<span class="social-bar__left">
-							<svg class="icon-20 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-							<span class="label-sm">TIKTOK</span>
-						</span>
-						<svg class="icon-16 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-					</a>
-					<a class="social-bar__item" href="https://odysee.com/@NeTenebrae:7" target="_blank" rel="me noopener" aria-label="Canal de Odysee de NETENEBRAE">
-						<span class="social-bar__left">
-							<svg class="icon-20 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.965 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12 12 12 0 0 0-3.209-8.167 7.272 7.272 0 0 1-.799 3.218c-.548.957-2.281 2.77-3.264 3.699a.723.723 0 0 0 .056 1.104c.996.74 2.658 2.151 2.788 3.422.176 1.835 1.6 4.02 1.675 4.159a.67.67 0 0 1-.105.327 12.067 12.067 0 0 1-2.03 1.898 2.435 2.435 0 0 1-.807.126c-1.944-.04-1.526-1.866-1.712-2.905s-.78-3.085-2.716-2.788c0 0 .484 4.243-1.489 5.546s-5.843 2.27-6.55-.408 2.46-2.384 2.684-2.384c.223 0 2.233-.632 1.267-2.53-.967-1.898-2.01-3.5-2.01-3.5a11.37 11.37 0 0 0-2.735 1.285 5.42 5.42 0 0 0-1.061.82c-1.065 1.104-2.19 1.713-2.954 1.358a1.368 1.368 0 0 1-.32-.221A11.926 11.926 0 0 1 .1 13.503c.43-.641 2.082-2.038 3.696-2.906 1.304-.702 2.737-.988 3.118-1.355-.671-2.235-1.882-5.703.832-7.33C9.881.634 12.69-.142 13.77 2.958c1.08 3.1.802 3.796 1.267 3.796.465 0 1.608.223 2.09-1.75.356-1.445.574-2.685 1.379-3.087A12 12 0 0 0 12 0a12 12 0 0 0-.035 0zm-.498 2.125c-.353-.019-.78.05-1.303.224 0 0-1.895.52-1.749 2.53.13 1.777 1.08 2.753 3.053 2.01 1.972-.737 2.31-1.264 1.824-2.753-.364-1.117-.765-1.956-1.825-2.011zm.48.726a.249.249 0 0 1 .183.07 1.58 1.58 0 0 1 .232.346.253.253 0 0 1-.197.37.253.253 0 0 1-.233-.131 1.559 1.559 0 0 0-.148-.232.256.256 0 0 1 0-.353.249.249 0 0 1 .163-.07zm3.529.152a.22.22 0 0 1 .192.103.22.22 0 0 1-.07.305.22.22 0 1 1-.122-.408zM12.609 4.27a.253.253 0 0 1 .227.133 1.5 1.5 0 0 1 .102.982.253.253 0 0 1-.246.205h-.049a.253.253 0 0 1-.2-.295 1.013 1.013 0 0 0-.071-.697.253.253 0 0 1 .237-.328z"/></svg>
-							<span class="label-sm">ODYSEE</span>
-						</span>
-						<svg class="icon-16 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-					</a>
-					<a class="social-bar__item" href="https://github.com/NeTenebrae-Sec" target="_blank" rel="me noopener" aria-label="Repositorios en GitHub de NETENEBRAE">
-						<span class="social-bar__left">
-							<svg class="icon-20 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-							<span class="label-sm">GITHUB</span>
-						</span>
-						<svg class="icon-16 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-					</a>
-					<button class="social-bar__item social-bar__item--btn" type="button" id="copy-email" data-email={email} aria-label="Copiar correo de contacto">
-						<span class="social-bar__left">
-							<svg class="icon-20 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-							<span class="label-sm" id="copy-email-label" aria-live="polite">CORREO</span>
-						</span>
-						<svg class="icon-16 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="1.5"/><path d="M7 15H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v1"/></svg>
-					</button>
-				</nav>
+				</div>
 
 				<!-- BLOQUE PRINCIPAL -->
 				<main class="bento" aria-label="Contenido principal">
@@ -358,6 +396,57 @@ const projects = [
 					{ threshold: 0.05 },
 				);
 				observer.observe(heroVideo);
+			}
+
+			// Hero: toggle SOBRE MÍ
+			const aboutToggle = document.getElementById('about-toggle-btn');
+			const aboutToggleLabel = document.getElementById('about-toggle-label');
+			const aboutToggleIcon = document.getElementById('about-toggle-icon');
+			const heroStage = document.getElementById('hero-stage');
+			const heroContentDefault = document.getElementById('hero-content-default');
+			const heroContentAbout = document.getElementById('hero-content-about');
+
+			if (aboutToggle && aboutToggleLabel && aboutToggleIcon && heroStage && heroContentDefault && heroContentAbout) {
+				const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+				let isTransitioning = false;
+
+				const setAboutState = (showAbout: boolean) => {
+					heroContentDefault.hidden = showAbout;
+					heroContentAbout.hidden = !showAbout;
+					aboutToggle.setAttribute('aria-expanded', String(showAbout));
+					aboutToggleLabel.textContent = showAbout ? 'VOLVER' : 'SOBRE MÍ';
+					aboutToggleIcon.dataset.icon = showAbout ? 'arrow_back' : 'person';
+				};
+
+				aboutToggle.addEventListener('click', () => {
+					if (isTransitioning) return;
+					const showAbout = Boolean(heroContentAbout.hidden);
+
+					if (reducedMotionQuery.matches) {
+						setAboutState(showAbout);
+						return;
+					}
+
+					isTransitioning = true;
+					heroStage.style.opacity = '0';
+					heroStage.style.transform = 'translateY(-6px)';
+
+					window.setTimeout(() => {
+						setAboutState(showAbout);
+						heroStage.style.transition = 'none';
+						heroStage.style.opacity = '0';
+						heroStage.style.transform = 'translateY(8px)';
+						void heroStage.offsetHeight;
+						heroStage.style.transition = '';
+						requestAnimationFrame(() => {
+							heroStage.style.opacity = '1';
+							heroStage.style.transform = 'translateY(0)';
+							window.setTimeout(() => {
+								isTransitioning = false;
+							}, 200);
+						});
+					}, 150);
+				});
 			}
 
 			// YouTube: monta el iframe solo al hacer clic

@@ -21,9 +21,90 @@ test.describe('NeTenebrae links page', () => {
 		await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1);
 	});
 
-	test('hero muestra h1 NETENEBRAE y badge de rol', async ({ page }) => {
+	test('hero muestra h1 NETENEBRAE y toggle SOBRE MÍ', async ({ page }) => {
 		await expect(page.getByRole('heading', { name: 'NETENEBRAE', level: 1 })).toBeVisible();
-		await expect(page.getByText('BUG BOUNTY HUNTER', { exact: true })).toBeVisible();
+		const toggle = page.locator('#about-toggle-btn');
+		await expect(toggle).toBeVisible();
+		await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+		await expect(toggle).toHaveAttribute('aria-controls', 'hero-content-about');
+		await expect(page.locator('#about-toggle-label')).toHaveText('SOBRE MÍ');
+	});
+
+	test('toggle SOBRE MÍ intercambia el contenido del hero', async ({ page }) => {
+		const toggle = page.locator('#about-toggle-btn');
+		const defaultContent = page.locator('#hero-content-default');
+		const aboutContent = page.locator('#hero-content-about');
+
+		await expect(defaultContent).toBeVisible();
+		await expect(aboutContent).toBeHidden();
+
+		await toggle.click();
+		await expect(aboutContent).toBeVisible();
+		await expect(defaultContent).toBeHidden();
+		await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+		await expect(page.locator('#about-toggle-label')).toHaveText('VOLVER');
+		await expect(page.locator('#about-toggle-icon')).toHaveAttribute('data-icon', 'arrow_back');
+
+		const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+		expect(overflow).toBeLessThanOrEqual(0);
+
+		// Espera a que se libere el guard de la animación (150ms + 200ms)
+		await page.waitForTimeout(450);
+		await toggle.click();
+		await expect(defaultContent).toBeVisible();
+		await expect(aboutContent).toBeHidden();
+		await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+		await expect(page.locator('#about-toggle-label')).toHaveText('SOBRE MÍ');
+		await expect(page.locator('#about-toggle-icon')).toHaveAttribute('data-icon', 'person');
+	});
+
+	test('el hero mantiene su altura al alternar SOBRE MÍ', async ({ page }) => {
+		const hero = page.locator('.hero');
+		const before = await hero.boundingBox();
+		await page.locator('#about-toggle-btn').click();
+		await expect(page.locator('#hero-content-about')).toBeVisible();
+		await page.waitForTimeout(450);
+		const after = await hero.boundingBox();
+		expect(before).not.toBeNull();
+		expect(after).not.toBeNull();
+		expect(Math.round(after?.height ?? 0)).toBe(Math.round(before?.height ?? 0));
+	});
+
+	test('el hero mantiene su altura a 768px', async ({ page }) => {
+		test.skip(test.info().project.name !== 'chromium', 'solo escritorio');
+		await page.setViewportSize({ width: 768, height: 900 });
+		await page.goto('./');
+		const hero = page.locator('.hero');
+		const before = await hero.boundingBox();
+		await page.locator('#about-toggle-btn').click();
+		await expect(page.locator('#hero-content-about')).toBeVisible();
+		await page.waitForTimeout(450);
+		const after = await hero.boundingBox();
+		expect(before).not.toBeNull();
+		expect(after).not.toBeNull();
+		expect(Math.round(after?.height ?? 0)).toBe(Math.round(before?.height ?? 0));
+	});
+
+	test('toggle SOBRE MÍ respeta prefers-reduced-motion', async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await page.goto('./');
+		const toggle = page.locator('#about-toggle-btn');
+		await toggle.click();
+		await expect(page.locator('#hero-content-about')).toBeVisible();
+		await expect(page.locator('#hero-content-default')).toBeHidden();
+		await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+		await expect(page.locator('#about-toggle-label')).toHaveText('VOLVER');
+		await expect(page.locator('#about-toggle-icon')).toHaveAttribute('data-icon', 'arrow_back');
+		await expect(page.locator('#hero-stage')).toHaveCSS('opacity', '1');
+	});
+
+	test('en móvil #hero-stage queda debajo de la barra social', async ({ page }) => {
+		test.skip(test.info().project.name !== 'mobile-chrome', 'solo móvil');
+		const social = await page.locator('.social-bar').boundingBox();
+		const stage = await page.locator('#hero-stage').boundingBox();
+		expect(social).not.toBeNull();
+		expect(stage).not.toBeNull();
+		expect(stage?.y ?? 0).toBeGreaterThanOrEqual((social?.y ?? 0) + (social?.height ?? 0) - 1);
 	});
 
 	test('nav social contiene 5 acciones principales', async ({ page }) => {
