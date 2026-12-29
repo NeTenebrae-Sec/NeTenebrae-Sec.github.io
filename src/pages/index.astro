@@ -597,7 +597,6 @@ const projects = [
 							<p class="label-sm text-muted">
 								BITÁCORA DE CIBERSEGURIDAD
 							</p>
-							<span class="badge-count">41 LECCIONES</span>
 							<h2 class="headline-section">NECYBERWIKI</h2>
 						</div>
 
@@ -756,7 +755,6 @@ const projects = [
 				>
 					<div class="section-head">
 						<p class="label-sm text-muted">VÍDEOS Y GUÍAS</p>
-						<span class="badge-count">@NeTenebrae</span>
 						<h2 class="headline-section">LO ÚLTIMO DE YOUTUBE</h2>
 					</div>
 
@@ -873,7 +871,9 @@ const projects = [
 				const reducedMotionQuery = window.matchMedia(
 					'(prefers-reduced-motion: reduce)',
 				);
-				let isTransitioning = false;
+				let transitionTimer: number | undefined;
+				let rafId: number | undefined;
+				let transitionSeq = 0;
 
 				const setAboutState = (showAbout: boolean) => {
 					heroContentDefault.hidden = showAbout;
@@ -891,32 +891,45 @@ const projects = [
 					heroBanner?.classList.toggle('hero--about', showAbout);
 				};
 
+				const clearPendingTransition = () => {
+					window.clearTimeout(transitionTimer);
+					if (rafId !== undefined) {
+						window.cancelAnimationFrame(rafId);
+						rafId = undefined;
+					}
+				};
+
 				aboutToggle.addEventListener('click', () => {
-					if (isTransitioning) return;
 					const showAbout = Boolean(heroContentAbout.hidden);
+					const seq = ++transitionSeq;
+
+					clearPendingTransition();
 
 					if (reducedMotionQuery.matches) {
+						heroStage.style.transition = 'none';
+						heroStage.style.opacity = '1';
+						heroStage.style.transform = 'translateY(0)';
 						setAboutState(showAbout);
 						return;
 					}
 
-					isTransitioning = true;
 					heroStage.style.opacity = '0';
 					heroStage.style.transform = 'translateY(-6px)';
 
-					window.setTimeout(() => {
+					transitionTimer = window.setTimeout(() => {
+						if (seq !== transitionSeq) return;
+
 						setAboutState(showAbout);
 						heroStage.style.transition = 'none';
 						heroStage.style.opacity = '0';
 						heroStage.style.transform = 'translateY(8px)';
 						void heroStage.offsetHeight;
 						heroStage.style.transition = '';
-						requestAnimationFrame(() => {
+
+						rafId = window.requestAnimationFrame(() => {
+							if (seq !== transitionSeq) return;
 							heroStage.style.opacity = '1';
 							heroStage.style.transform = 'translateY(0)';
-							window.setTimeout(() => {
-								isTransitioning = false;
-							}, 200);
 						});
 					}, 150);
 				});
